@@ -51,37 +51,41 @@ static double score(const int *ct, int n, const int *key){
 // ---- periodic orientation-shift ("rotating key") + simple substitution ----
 // symbols must be geometric ids: id = orient*3 + (arcs-1), orient 0..7, so S = 24.
 // plaintext letter at i = cur[ (((o - sh[i%P]) & 7) * 3 + a) ]
+static int *SHA; // arc shifts (Nihilist mode) or NULL
 static double rot_score(const int *ct, int n, const int *cur, const int *sh, int P, int *pl){
-    for (int i = 0; i < n; i++){ int o = ct[i] / 3, a = ct[i] % 3; pl[i] = cur[(((o - sh[i % P]) & 7) * 3) + a]; }
+    for (int i = 0; i < n; i++){ int o = ct[i] / 3, a = ct[i] % 3; if (SHA) a = (a - SHA[i % P] + 3) % 3; pl[i] = cur[(((o - sh[i % P]) & 7) * 3) + a]; }
     double s = 0; for (int w = 0; w + ORD <= n; w++){ long idx = 0; for (int j = 0; j < ORD; j++) idx = idx*26 + pl[w+j]; s += lm[idx]; }
     return s;
 }
-static void rot_solve(const int *ct, int n, int P, int R, long IT){
-    int cur[26], sh[64], bcur[26], bsh[64], pl[MAXN];
+static void rot_solve(const int *ct, int n, int P, int R, long IT, int nih){
+    int cur[26], sh[64], bcur[26], bsh[64], pl[MAXN], sha[64], bsha[64];
+    SHA = nih ? sha : NULL; for (int j = 0; j < 64; j++) sha[j] = bsha[j] = 0;
     double gbest = -1e18; int NWr = n - ORD + 1;
     for (int r = 0; r < R; r++){
         for (int i = 0; i < 26; i++) cur[i] = i;
         for (int i = 25; i > 0; i--){ int j = rnd() % (i+1); int t = cur[i]; cur[i] = cur[j]; cur[j] = t; }
-        for (int j = 0; j < P; j++) sh[j] = (j == 0) ? 0 : rnd() % 8;   // sh[0]=0 fixes the global-rotation symmetry
+        for (int j = 0; j < P; j++){ sh[j] = (j == 0) ? 0 : rnd() % 8; sha[j] = (j == 0 || !nih) ? 0 : rnd() % 3; }   // shift 0 fixed: global symmetry
         double sc = rot_score(ct, n, cur, sh, P, pl), T0 = 0.08 * NWr;
         for (long it = 0; it < IT; it++){
             double T = T0 * (1.0 - (double)it / IT) + 1e-6;
             int kind = (P > 1 && rnd() % 8 == 0), a = 0, b = 0, j = 0, old = 0;
-            if (kind){ j = 1 + rnd() % (P - 1); old = sh[j]; sh[j] = rnd() % 8; if (sh[j] == old) continue; }
+            int olda = 0;
+            if (kind){ j = 1 + rnd() % (P - 1); old = sh[j]; olda = sha[j]; sh[j] = rnd() % 8; if (nih) sha[j] = rnd() % 3; if (sh[j] == old && sha[j] == olda) continue; }
             else { a = rnd() % 24; b = rnd() % 26; if (a == b) continue; int t = cur[a]; cur[a] = cur[b]; cur[b] = t; }
             double ns = rot_score(ct, n, cur, sh, P, pl), d = ns - sc;
             if (d >= 0 || urand() < exp(d / T)){
-                sc = ns; if (sc > gbest){ gbest = sc; memcpy(bcur, cur, sizeof cur); memcpy(bsh, sh, sizeof sh); }
+                sc = ns; if (sc > gbest){ gbest = sc; memcpy(bcur, cur, sizeof cur); memcpy(bsh, sh, sizeof sh); memcpy(bsha, sha, sizeof sha); }
             } else {
-                if (kind) sh[j] = old; else { int t = cur[a]; cur[a] = cur[b]; cur[b] = t; }
+                if (kind){ sh[j] = old; sha[j] = olda; } else { int t = cur[a]; cur[a] = cur[b]; cur[b] = t; }
             }
         }
     }
+    if (nih) SHA = bsha;
     rot_score(ct, n, bcur, bsh, P, pl);
     printf("%.5f\t", gbest / NWr);
     for (int i = 0; i < n; i++) putchar('A' + pl[i]);
     putchar('\t'); for (int s = 0; s < 24; s++) putchar('A' + bcur[s]);
-    putchar(':'); for (int j = 0; j < P; j++) putchar('0' + bsh[j]);
+    putchar(':'); for (int j = 0; j < P; j++){ putchar('0' + bsh[j]); if (nih) putchar('a' + bsha[j]); }
     putchar('\n'); fflush(stdout);
 }
 
@@ -100,7 +104,8 @@ int main(int argc, char **argv){
         int n = 0, S = 0; char *p = line, *e;
         for (;;){ long v = strtol(p, &e, 10); if (e == p) break; ct[n++] = v; if (v + 1 > S) S = v + 1; p = e; }
         if (n < ORD){ printf("nan\t\t\n"); continue; }
-        if (strncmp(argv[3], "rot", 3) == 0){ rot_solve(ct, n, atoi(argv[3] + 3), R, IT); continue; }
+        if (strncmp(argv[3], "rot", 3) == 0){ rot_solve(ct, n, atoi(argv[3] + 3), R, IT, 0); continue; }
+        if (strncmp(argv[3], "nih", 3) == 0){ rot_solve(ct, n, atoi(argv[3] + 3), R, IT, 1); continue; }
         if (mono && S > 26){ fprintf(stderr, "mono needs <=26 symbols\n"); return 1; }
         double gbest = -1e9;
         for (int r = 0; r < R; r++){

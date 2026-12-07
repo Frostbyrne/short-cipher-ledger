@@ -72,12 +72,15 @@ def plaintexts(lang, n, k, rng, noise, merge=True):
 def encipher(pt, cls, rng):
     letters = sorted(set('ABCDEFGHIJKLMNOPQRSTUVWXYZ') - set('JV'))
     syms = list(range(24)); rng.shuffle(syms)
-    if cls == 'mono' or cls.startswith('rot'):
+    if cls == 'mono' or cls.startswith('rot') or cls.startswith('nih'):
         key = dict(zip(letters, syms))
         ct = [key[c] for c in pt]
         if cls.startswith('rot'):
             P = int(cls[3:]); sh = [rng.randrange(8) for _ in range(P)]
             ct = [(((g // 3) + sh[i % P]) % 8) * 3 + g % 3 for i, g in enumerate(ct)]
+        if cls.startswith('nih'):
+            P = int(cls[3:]); so = [rng.randrange(8) for _ in range(P)]; sa = [rng.randrange(3) for _ in range(P)]
+            ct = [(((g // 3) + so[i % P]) % 8) * 3 + (g % 3 + sa[i % P]) % 3 for i, g in enumerate(ct)]
         return ct
     if cls == 'homo':
         used = sorted(set(pt), key=lambda c: -pt.count(c))
@@ -103,6 +106,18 @@ def solve(cts, lang, cls, restarts, iters, seed, order=5):
     return res
 
 
+def pre(seq, how):
+    """symbol-level preprocessing applied to real cipher and to nulls (hypothesis: the letter is
+    carried by the change between glyphs). diff: (turn of orientation, arcs); diffa: (turn, arc change)."""
+    if how == 'none': return list(seq)
+    out = []
+    for x, y in zip(seq, seq[1:]):
+        t = (y // 3 - x // 3) % 8
+        aa = y % 3 if how == 'diff' else (y % 3 - x % 3) % 3
+        out.append(t * 3 + aa)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cls', default='mono'); ap.add_argument('--lang', default='en')
@@ -110,7 +125,7 @@ def main():
     ap.add_argument('--nnull', type=int, default=200); ap.add_argument('--nplant', type=int, default=200)
     ap.add_argument('--seeds', type=int, default=5)
     ap.add_argument('--restarts', type=int, default=8); ap.add_argument('--iters', type=int, default=150000)
-    ap.add_argument('--seed', type=int, default=1); ap.add_argument('--out', required=True)
+    ap.add_argument('--pre', default='none'); ap.add_argument('--seed', type=int, default=1); ap.add_argument('--out', required=True)
     ap.add_argument('--conc', default=f'{HERE}/../data/dorabella/concordance.json')
     a = ap.parse_args()
     rng = random.Random(a.seed)
@@ -118,14 +133,14 @@ def main():
     t0 = time.time()
     real = {}
     for o in ORDERS:
-        cts = [reorder(ref, o)] * a.seeds
+        cts = [pre(reorder(ref, o), a.pre)] * a.seeds
         real[f'Hauer_2025|{o}'] = solve(cts, a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 1)
     for k, v in V.items():
         if k != 'Hauer_2025':
-            real[f'{k}|id'] = solve([v] * a.seeds, a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 2)
-    null_p = solve([plain_shuffle(ref, rng) for _ in range(a.nnull)], a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 3)
-    null_d = solve([doublet_shuffle(ref, rng) for _ in range(a.nnull)], a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 4)
-    pts = plaintexts(a.lang, len(ref), a.nplant, rng, a.noise)
+            real[f'{k}|id'] = solve([pre(v, a.pre)] * a.seeds, a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 2)
+    null_p = solve([pre(plain_shuffle(ref, rng), a.pre) for _ in range(a.nnull)], a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 3)
+    null_d = solve([pre(doublet_shuffle(ref, rng), a.pre) for _ in range(a.nnull)], a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 4)
+    pts = plaintexts(a.lang, len(ref) - (a.pre != 'none'), a.nplant, rng, a.noise)
     planted = solve([encipher(p, a.cls, rng) for p in pts], a.lang, a.cls, a.restarts, a.iters, a.seed * 7919 + 5)
     for p, r in zip(pts, planted):
         r['true'] = p

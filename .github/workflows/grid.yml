@@ -11,9 +11,11 @@ jobs:
       tag: ${{ steps.p.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - id: p
         run: |
-          F=$(ls -t jobs/*.json | head -1)
+          F=$(git diff --name-only HEAD~1 HEAD -- 'jobs/*.json' | tail -1)
+          [ -n "$F" ] || F=$(ls jobs/*.json | sort | tail -1)
           echo "tag=$(basename $F .json)" >> "$GITHUB_OUTPUT"
           echo "matrix=$(python3 -c "import json,sys;print(json.dumps(json.load(open('$F'))))")" >> "$GITHUB_OUTPUT"
   run:

@@ -1,0 +1,66 @@
+{
+ "languages": {
+  "en": {
+   "H_bits_per_letter": 2.403041124343872,
+   "D": 2.2973985937972197
+  },
+  "fr": {
+   "H_bits_per_letter": 2.36002779006958,
+   "D": 2.3404119280715117
+  },
+  "de": {
+   "H_bits_per_letter": 2.4716951847076416,
+   "D": 2.22874453343345
+  },
+  "it": {
+   "H_bits_per_letter": 2.6335439682006836,
+   "D": 2.066895749940408
+  },
+  "es": {
+   "H_bits_per_letter": 2.437957763671875,
+   "D": 2.2624819544692167
+  },
+  "la": {
+   "H_bits_per_letter": 2.8385984897613525,
+   "D": 1.8618412283797392
+  }
+ },
+ "classes": {
+  "simple substitution, 20 used symbols (Dorabella)": {
+   "H_K_bits": 78.8901002306866,
+   "U_en_letters": 34.33888244020134
+  },
+  "simple substitution + rotating orientation key, period P=3": {
+   "H_K_bits": 84.8901002306866,
+   "U_en_letters": 36.950531988607736
+  },
+  "simple substitution + rotating key P=6": {
+   "H_K_bits": 93.8901002306866,
+   "U_en_letters": 40.868006311217336
+  },
+  "simple substitution + rotating key P=10": {
+   "H_K_bits": 105.8901002306866,
+   "U_en_letters": 46.091305408030124
+  },
+  "simple substitution + columnar transposition, width 7": {
+   "H_K_bits": 91.18930824907387,
+   "U_en_letters": 39.692419284697586
+  },
+  "homophonic, 20 symbols -> any letter": {
+   "H_K_bits": 94.00879436282183,
+   "U_en_letters": 40.91967089064891
+  },
+  "Z13: homophonic, 8 distinct symbols": {
+   "H_K_bits": 37.603517745128734,
+   "U_en_letters": 16.367868356259564
+  },
+  "Z32: homophonic, 29 distinct symbols": {
+   "H_K_bits": 136.31275182609167,
+   "U_en_letters": 59.33352279144093
+  },
+  "Z13/Z32: simple substitution (8 / 29 symbols, injective) [Z32 impossible: 29>26]": {
+   "H_K_bits": 35.874425014441,
+   "U_en_letters": 15.615237648050664
+  }
+ }
+}
