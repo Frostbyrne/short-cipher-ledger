@@ -78,7 +78,7 @@ Each row is one hypothesis H (a cipher class plus a plaintext language). For eac
 | Simple substitution + rotating orientation key, period 8 — English | 0.43 | 0.473 | 0.493 | 0.31 | untestable (power too low) |
 | Simple substitution + rotating orientation key, period 10 — English | 0.16 | 0.433 | 0.796 | 0.49 | untestable (power too low) |
 
-Notes. The p-value floor is 1/201 ≈ 0.005, set by the 200 planted texts. "Worst" takes the largest p over all 10 readings and transcriptions, so an exclusion marked "all variants" does not depend on any disputed glyph. The last numeric column is the detection test: is the real cipher better than doublet shuffles? It never is, which agrees with cjager13 (2026) and Cipher-Atelier (2026).
+Notes. The p-value floor is 1/201 ≈ 0.005, set by the 200 planted texts. "Worst" takes the largest p over all 10 readings and transcriptions, so an exclusion marked "all variants" does not depend on any disputed glyph. The last numeric column is the detection test: is the real cipher better than doublet shuffles? It never is at p < 0.05 (the closest is 0.06, for the turn-encoding reading in English), which agrees with cjager13 (2026) and Cipher-Atelier (2026).
 
 ## Dorabella: which "pen habits" are real
 
@@ -148,7 +148,7 @@ The definitive negative work on these two ciphers is [winchxyz/zodiac-z13-z32](h
 
 - An exclusion holds only for the plaintext model tested: letters-only n-grams of 19th-century prose. A message in heavy dialect, private abbreviations, music or a code book is outside every row.
 - "Excluded" means excluded *at this search effort*. More effort can only raise planted scores and the real cipher's score alike; the grid fixes both.
-- The homophonic row shows a failure of method, not a property of the cipher.
+- The homophonic rows show a failure of method, not a property of the cipher.
 - Transcription: 17 of 87 glyphs are read differently by at least one published source. Exclusions marked "all variants" survive every reading, but none of these readings may be the right one.
 - The structural conditional tests use swap-MCMC samples that hold one statistic exactly fixed. They are not exact permutation tests.
 - Two habits in the hand do not identify the mechanism. They are equally compatible with a doodle, a melody or an enciphering procedure.
