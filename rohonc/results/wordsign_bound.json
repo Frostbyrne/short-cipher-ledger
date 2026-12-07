@@ -1,0 +1,502 @@
+{
+ "2014": {
+  "rohonc": {
+   "V": [
+    289.35,
+    58.93324613492795
+   ],
+   "hapax": [
+    0.3834651479519248,
+    0.0736518909459549
+   ],
+   "top10": [
+    0.54286,
+    0.02728809997049997
+   ],
+   "H2c": [
+    3.4001134219796323,
+    0.09385870379963741
+   ]
+  },
+  "langs": {
+   "Hungarian, alphabetic (Nyiri)": {
+    "rows": [
+     {
+      "t": 0,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 25,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 50,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 100,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 150,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 200,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 300,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 400,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 600,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 800,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 1200,
+      "seeds_matching": 3,
+      "compatible": true
+     },
+     {
+      "t": 1600,
+      "seeds_matching": 3,
+      "compatible": true
+     },
+     {
+      "t": 2400,
+      "seeds_matching": 2,
+      "compatible": false
+     },
+     {
+      "t": 3200,
+      "seeds_matching": 0,
+      "compatible": false
+     }
+    ],
+    "min_t": 150,
+    "max_t": 1600
+   },
+   "Romanian, alphabetic (Enachiuc)": {
+    "rows": [
+     {
+      "t": 0,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 25,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 50,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 100,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 150,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 200,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 300,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 400,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 600,
+      "seeds_matching": 1,
+      "compatible": false
+     },
+     {
+      "t": 800,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 1200,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 1600,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 2400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 3200,
+      "seeds_matching": 0,
+      "compatible": false
+     }
+    ],
+    "min_t": 200,
+    "max_t": 400
+   },
+   "Latin, alphabetic (Enachiuc variant)": {
+    "rows": [
+     {
+      "t": 0,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 25,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 50,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 100,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 150,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 200,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 300,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 400,
+      "seeds_matching": 3,
+      "compatible": true
+     },
+     {
+      "t": 600,
+      "seeds_matching": 4,
+      "compatible": true
+     },
+     {
+      "t": 800,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 1200,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 1600,
+      "seeds_matching": 2,
+      "compatible": false
+     },
+     {
+      "t": 2400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 3200,
+      "seeds_matching": 0,
+      "compatible": false
+     }
+    ],
+    "min_t": 400,
+    "max_t": 1200
+   }
+  }
+ },
+ "K&T": {
+  "rohonc": {
+   "V": [
+    357.25,
+    29.318722687047607
+   ],
+   "hapax": [
+    0.39526902467675396,
+    0.03561294243514036
+   ],
+   "top10": [
+    0.53014,
+    0.02446279624245764
+   ],
+   "H2c": [
+    3.2967042011454817,
+    0.06935253916541538
+   ]
+  },
+  "langs": {
+   "Hungarian, alphabetic (Nyiri)": {
+    "rows": [
+     {
+      "t": 0,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 25,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 50,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 100,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 150,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 200,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 300,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 600,
+      "seeds_matching": 3,
+      "compatible": true
+     },
+     {
+      "t": 800,
+      "seeds_matching": 5,
+      "compatible": true
+     },
+     {
+      "t": 1200,
+      "seeds_matching": 2,
+      "compatible": false
+     },
+     {
+      "t": 1600,
+      "seeds_matching": 1,
+      "compatible": false
+     },
+     {
+      "t": 2400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 3200,
+      "seeds_matching": 0,
+      "compatible": false
+     }
+    ],
+    "min_t": 600,
+    "max_t": 800
+   },
+   "Romanian, alphabetic (Enachiuc)": {
+    "rows": [
+     {
+      "t": 0,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 25,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 50,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 100,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 150,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 200,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 300,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 400,
+      "seeds_matching": 3,
+      "compatible": true
+     },
+     {
+      "t": 600,
+      "seeds_matching": 2,
+      "compatible": false
+     },
+     {
+      "t": 800,
+      "seeds_matching": 1,
+      "compatible": false
+     },
+     {
+      "t": 1200,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 1600,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 2400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 3200,
+      "seeds_matching": 0,
+      "compatible": false
+     }
+    ],
+    "min_t": 400,
+    "max_t": 400
+   },
+   "Latin, alphabetic (Enachiuc variant)": {
+    "rows": [
+     {
+      "t": 0,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 25,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 50,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 100,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 150,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 200,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 300,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 600,
+      "seeds_matching": 2,
+      "compatible": false
+     },
+     {
+      "t": 800,
+      "seeds_matching": 4,
+      "compatible": true
+     },
+     {
+      "t": 1200,
+      "seeds_matching": 4,
+      "compatible": true
+     },
+     {
+      "t": 1600,
+      "seeds_matching": 2,
+      "compatible": false
+     },
+     {
+      "t": 2400,
+      "seeds_matching": 0,
+      "compatible": false
+     },
+     {
+      "t": 3200,
+      "seeds_matching": 0,
+      "compatible": false
+     }
+    ],
+    "min_t": 800,
+    "max_t": 1200
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[2014] Hungarian, alphabetic (Nyiri)          raw       best h=1 b=0 t=800 matched 3/5 failed=['H2c', 'rep'] calibration_pass=False
+[2014] Hungarian, alphabetic (Nyiri)          collapse  best h=1 b=0 t=800 matched 4/4 failed=[] calibration_pass=False
+[2014] Hungarian, alphabetic (Nyiri)          nostroke  best h=1 b=0 t=800 matched 4/4 failed=[] calibration_pass=True
+[2014] Romanian, alphabetic (Enachiuc)        raw       best h=1 b=0 t=200 matched 4/5 failed=['rep'] calibration_pass=True
+[2014] Romanian, alphabetic (Enachiuc)        collapse  best h=1 b=0 t=200 matched 4/4 failed=[] calibration_pass=True
+[2014] Romanian, alphabetic (Enachiuc)        nostroke  best h=1 b=0 t=200 matched 4/4 failed=[] calibration_pass=True
+[2014] Latin, alphabetic (Enachiuc variant)   raw       best h=1 b=0 t=800 matched 4/5 failed=['rep'] calibration_pass=True
+[2014] Latin, alphabetic (Enachiuc variant)   collapse  best h=1 b=0 t=800 matched 4/4 failed=[] calibration_pass=True
+[2014] Latin, alphabetic (Enachiuc variant)   nostroke  best h=1 b=20 t=200 matched 3/4 failed=['H2c'] calibration_pass=True
+[2014] Hindi, Brahmi-type abugida (Singh)     raw       best h=1 b=0 t=0 matched 3/5 failed=['top10', 'rep'] calibration_pass=True
+[2014] Hindi, Brahmi-type abugida (Singh)     collapse  best h=1 b=0 t=0 matched 3/4 failed=['top10'] calibration_pass=True
+[2014] Hindi, Brahmi-type abugida (Singh)     nostroke  best h=1 b=0 t=0 matched 3/4 failed=['top10'] calibration_pass=True

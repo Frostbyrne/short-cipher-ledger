@@ -25,6 +25,13 @@
 6. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
 7. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
 
+## New: the Rohonc Codex
+
+[**Rohonc Codex: what the sign statistics alone can and cannot rule out**](https://frostbyrne.github.io/short-cipher-ledger/rohonc.html) ([source](rohonc/README.md)). Using two independent transcriptions, and only statistics that do not depend on which sign means what:
+- **Letter-by-letter readings fail.** No such reading can work (Nyíri's Hungarian, Enăchiuc's Romanian/Latin); any alphabetic reading needs at least 150, typically 400–1,200, whole-word signs.
+- **Singh's Brahmi-type Hindi reading is excluded** at both sign granularities, under every treatment.
+- **The language question is out of reach:** these statistics cannot choose between Hungarian, Romanian and Latin once word-signs are allowed.
+
 ## Why another project?
 
 Recent work on these ciphers is not short of effort; it is short of comparability. The [claims ledger](research/dorabella_claims.md) extracted from 11 public Dorabella projects lists 370 quantitative claims (222 exclusions, 65 positive structural findings, 8 candidate solutions). They come from roughly 300–500 test families, and no project corrects across its whole programme, let alone across the field. At that volume a handful of p < 0.001 "passes" are expected by chance alone. The [Zodiac ledger](research/zodiac_claims.md) does the same for 99 claims about Z13 and Z32 and lists the ones no previous audit had examined.

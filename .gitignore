@@ -5,3 +5,8 @@ data/raw/
 src/sa
 __pycache__/
 results/raw/
+# Rohonc: transcriptions carry no licence and some Bible texts are copyrighted -> fetch scripts only
+rohonc/data/kt/
+rohonc/data/raw_2014/
+rohonc/data/bible/
+rohonc/data/gut/

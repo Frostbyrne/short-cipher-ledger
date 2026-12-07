@@ -1,0 +1,12 @@
+[K&T] Hungarian, alphabetic (Nyiri)          raw       best h=1 b=0 t=800 matched 3/5 failed=['H2c', 'rep'] calibration_pass=True
+[K&T] Hungarian, alphabetic (Nyiri)          collapse  best h=1 b=0 t=800 matched 3/4 failed=['H2c'] calibration_pass=True
+[K&T] Hungarian, alphabetic (Nyiri)          nonumeral best h=1 b=0 t=800 matched 3/4 failed=['H2c'] calibration_pass=True
+[K&T] Romanian, alphabetic (Enachiuc)        raw       best h=1 b=0 t=800 matched 2/5 failed=['V', 'top10', 'rep'] calibration_pass=True
+[K&T] Romanian, alphabetic (Enachiuc)        collapse  best h=1 b=0 t=800 matched 2/4 failed=['V', 'top10'] calibration_pass=True
+[K&T] Romanian, alphabetic (Enachiuc)        nonumeral best h=1 b=0 t=800 matched 3/4 failed=['V'] calibration_pass=True
+[K&T] Latin, alphabetic (Enachiuc variant)   raw       best h=1 b=0 t=800 matched 4/5 failed=['rep'] calibration_pass=True
+[K&T] Latin, alphabetic (Enachiuc variant)   collapse  best h=1 b=0 t=800 matched 4/4 failed=[] calibration_pass=True
+[K&T] Latin, alphabetic (Enachiuc variant)   nonumeral best h=1 b=0 t=800 matched 4/4 failed=[] calibration_pass=True
+[K&T] Hindi, Brahmi-type abugida (Singh)     raw       best h=1 b=0 t=0 matched 2/5 failed=['hapax', 'top10', 'rep'] calibration_pass=True
+[K&T] Hindi, Brahmi-type abugida (Singh)     collapse  best h=1 b=0 t=0 matched 2/4 failed=['hapax', 'top10'] calibration_pass=True
+[K&T] Hindi, Brahmi-type abugida (Singh)     nonumeral best h=1 b=0 t=0 matched 2/4 failed=['hapax', 'top10'] calibration_pass=True

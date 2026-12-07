@@ -1,0 +1,5 @@
+[2014] Hindi, Devanagari components (Singh, split-matra variant) raw       best h=1 b=0 t=200 matched 3/5 failed=['top10', 'rep'] calibration_pass=True
+[2014] Hindi, Devanagari components (Singh, split-matra variant) collapse  best h=1 b=0 t=200 matched 3/4 failed=['top10'] calibration_pass=True
+[K&T] Hindi, Devanagari components (Singh, split-matra variant) raw       best h=1 b=0 t=800 matched 3/5 failed=['top10', 'rep'] calibration_pass=True
+[K&T] Hindi, Devanagari components (Singh, split-matra variant) collapse  best h=2 b=0 t=800 matched 3/4 failed=['top10'] calibration_pass=True
+[K&T] Hindi, Devanagari components (Singh, split-matra variant) nonumeral best h=2 b=20 t=800 matched 3/4 failed=['top10'] calibration_pass=True
