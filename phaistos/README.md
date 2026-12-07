@@ -40,12 +40,13 @@ Disc: 45 types, Chao1 = 50.1. Calibrated on syllabary windows, total inventory �
 
 | corpus for the language model | median share of syllables recovered | passages with ≥ 50% recovered | power vs doublet shuffles (99%) | power vs plain shuffles (99%) | Disc vs its doublet shuffles (p) | Disc excluded? (p_exc) |
 |---|---|---|---|---|---|---|
-| Linear B (Mycenaean Greek) | 0.10 | 15% | **0.03** | {{PLAIN}} | 0.43 | no (0.72) |
+| Linear B (Mycenaean Greek) | 0.10 | 15% | **0.03** | 0.35 | 0.43 | no (0.72) |
 | Linear A ("Minoan") | 0.08 | 0% | **0.03** | not run | 0.16 | no (1.00) |
 
 **Reading:** this is the central limit of the Disc.
 - **Even with the right language and its full corpus, an unknown-key substitution of 241 syllables is mostly unrecoverable.** Recovery succeeds only for unusually formulaic passages (15% of Linear B windows).
-- **A genuine message is almost never distinguishable from a pair-preserving shuffle of itself** (power 3%).
+- **A genuine message is almost never distinguishable from a pair-preserving shuffle of itself** (power 3%). Even against plain shuffles, which keep only sign counts, power is 35%.
+- **The Disc beats its plain shuffles (p = 0.016) but not its pair-preserving shuffles (p = 0.43).** Its detectable order is at the level of adjacent sign pairs, which its repeated groups and the fixed opening pair 02–12 already explain. Nothing beyond that is visible at this length.
 - **The Disc therefore cannot be excluded or confirmed** as Mycenaean Greek or as the language of Linear A under *any* unknown syllabic key; neither test result means anything at this power.
 - **Any decipherment that assigns values freely and then reports a fluent reading is, at this length, indistinguishable from the same procedure applied to nonsense.** A claim can carry weight only with values fixed in advance from outside the Disc (for example by sign-shape correspondence with Linear A or B) and tested as in E3, or with new text.
 

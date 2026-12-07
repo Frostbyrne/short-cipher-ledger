@@ -1,0 +1,1 @@
+linearb [plain null]: train syllables 24499, A=74; solver accuracy median 0.10; power(99%) 0.35; planted median -1.524, null median -1.621; Disc best -1.412, Disc-shuffle median -1.570; p_det(Disc vs its shuffles) 0.016; p_exc 0.721
