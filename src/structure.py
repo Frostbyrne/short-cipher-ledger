@@ -90,11 +90,11 @@ def main(N=2000):
     for _ in range(N):
         dist['shuffle'].append(stats(rng.sample(ref, len(ref))))
     tgt = obs['Hauer_2025']['halfturn_any']
-    while len(dist['cond_halfturn']) < N // 4:
+    while len(dist['cond_halfturn']) < N:
         s = cond_shuffle(ref, tgt, rng)
         if s: dist['cond_halfturn'].append(stats(s))
     tga = obs['Hauer_2025']['axis_share']
-    while len(dist['cond_axis']) < N // 4:
+    while len(dist['cond_axis']) < N:
         s = cond_shuffle(ref, tga, rng, kind='axis')
         if s: dist['cond_axis'].append(stats(s))
     # one-sided p: halfturn/flip high is anomalous; crossings low is anomalous

@@ -1,0 +1,105 @@
+# Short Cipher Ledger: what is actually ruled out for the Dorabella cipher, Z13 and Z32
+
+**An independent, power-calibrated audit of three famous short unsolved ciphers:** Edward Elgar's Dorabella note (1897, 87 glyphs) and the Zodiac Killer's Z13 (1970, 13 symbols) and Z32 (1970, 32 symbols).
+
+**No decipherment is claimed.** This project asks something narrower that can actually be settled: *which kinds of cipher can the existing text rule out, and how sure can we be?* In 2026 alone, more than a dozen public computational projects attacked these ciphers. Between them they report well over a thousand p-values, using different transcriptions, different null models and no correction across the field. This ledger re-runs the main tests with one codebase, one transcription concordance and one statistical design. Every exclusion carries its measured power.
+
+[**Interactive claim checker**](site/checker.html): paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · [Code and data](https://github.com/Frostbyrne/short-cipher-ledger) · [Methods](#methods) · [Limitations](#limitations)
+
+## Headline results
+
+1. **Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.** Under each hypothesis the real cipher's best decrypt scores below *every one* of 200 planted texts that really are that hypothesis (p ≤ 0.005; power ≥ 0.98). This holds for all 7 published transcriptions and 5 reading orders. It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.
+2. **That exclusion collapses if Elgar misspelt freely.** If 10% of letters are corrupted (Elgar's letters are full of puns, phonetic spelling and back-slang), the same test detects only 48% of genuine messages and the real cipher is *not* excluded (p = 0.25). At 20% corruption power is 7%. Claims that "substitution is ruled out" are true only for clean text.
+3. **Periodic "rotating" keys over the glyphs' orientation are excluded only for short periods.** Excluded for periods 2–4; for period 5 and above the test has lost so much power that it cannot exclude anything. This answers an open item in the literature (only period 3 had been tested with adequate power). Nihilist-style keys that shift both coordinates of each glyph are reported in the table below.
+4. **Homophonic substitution cannot be tested this way.** With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.
+5. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both, so there are two separable habits, not four or five.
+6. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
+
+## Why another project?
+
+Recent work on these ciphers is not short of effort; it is short of comparability. The [claims ledger](research/dorabella_claims.md) extracted from 11 public Dorabella projects lists 370 quantitative claims (222 exclusions, 65 positive structural findings, 8 candidate solutions). They come from roughly 300–500 test families, and no project corrects across its whole programme, let alone across the field. At that volume a handful of p < 0.001 "passes" are expected by chance alone. The [Zodiac ledger](research/zodiac_claims.md) does the same for 99 claims about Z13 and Z32 and lists the ones no previous audit had examined.
+
+The contribution here is consolidation:
+
+- one **transcription concordance** ([data/dorabella/concordance.json](data/dorabella/concordance.json)) mapping 7 published Dorabella transcriptions into a single geometric code, with all 17 disputed glyphs listed;
+- one **experimental design**, used for every hypothesis: real cipher versus planted messages versus two kinds of shuffle, all at identical search effort;
+- **independent replication** of the positive structural findings, with conditional nulls that ask whether one finding is just another seen from a different angle;
+- **unicity-distance arithmetic** grounded in the measured entropy of the language models actually used;
+- a **public claim checker** so that the next proposed solution can be checked in a minute rather than argued about for a month.
+
+## Dorabella: which cipher classes are excluded
+
+Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. **Power** is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. **p (exclusion)** is the share of genuine H-messages scoring *no better* than the real cipher's best run; small values mean the real cipher does not behave like H. {{N_HYP}} hypotheses so far:
+
+{{GRID_TABLE}}
+
+Notes. The p-value floor is 1/201 ≈ 0.005, set by the 200 planted texts. "Worst" takes the largest p over all 10 readings and transcriptions, so an exclusion marked "all variants" does not depend on any disputed glyph. The last numeric column is the detection test: is the real cipher better than doublet shuffles? It never is, which agrees with cjager13 (2026) and Cipher-Atelier (2026).
+
+## Dorabella: which "pen habits" are real
+
+Observed counts on the Hauer et al. consensus transcription (86 neighbour pairs). Each null column shows that null's mean, with the one-sided p in brackets (2,000 samples each).
+
+{{STRUCT_TABLE}}
+
+How to read it. Against plain shuffles and against enciphered English, with random keys or with the conventional notebook table, every statistic is extreme. This replicates Hauer et al. (2021), cjager13, christophemarc and Cipher-Atelier. The two right-hand columns are new: they ask whether a finding is still surprising *given* another one.
+
+- Fix the number of half-turn neighbours, and same-axis neighbours (Cipher-Atelier) and the equal-arc refinement are no longer significant.
+- Fix the number of same-axis neighbours, and some half-turn excess remains (p ≈ 0.02–0.08 before any multiplicity correction).
+- The W/V "posture block" effect survives both conditionings.
+
+The W split was chosen after looking at the data. The "fewest crossings over all 35 splits" row builds that choice into the statistic and survives too. **Conclusion:** the evidence supports two habits in the hand that wrote Dorabella, a tendency to turn the next glyph half round and a tendency to stay within one family of orientations. It does not support the four or five separate effects that have been reported.
+
+## Unicity distance
+
+Unicity distance U = H(K)/D is the amount of ciphertext beyond which a unique decipherment is expected. Here H(K) is the key entropy and D the redundancy of the plaintext model. D is measured on held-out text with the same 5-gram letter models the solver uses (English: 2.40 bits per letter, so D = 2.30 bits). True English is more redundant than a 5-gram model, so these are upper bounds on U as seen by the solver.
+
+{{UNICITY_TABLE}}
+
+Dorabella has 2 to 2.5 times the unicity distance for every class in the grid. So failing to find a solution is informative, provided the test has power, and the table above shows where it does not. Z13 and Z32 are below unicity even for the simplest models. No amount of computing can make either one yield a unique answer without outside information, such as a key, a crib fixed in advance, or a reused alphabet.
+
+## Z13 and Z32: how cheap is a fit?
+
+The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 2 million windows:
+
+{{ZFIT_TABLE}}
+
+The definitive negative work on these two ciphers is [winchxyz/zodiac-z13-z32](https://github.com/winchxyz/zodiac-z13-z32) (October 2026), whose numbers these reproduce. That project audited 43 published proposals. Our [Zodiac ledger](research/zodiac_claims.md) lists the proposals published since, or missed. Each one either gives no full plaintext, is a strict fit (which about 1 in 3,600 English windows also is), or needs slips or re-orderings that make fits cheaper still:
+
+- nibzard's Z32 reading "…PLEASE RUSH TO EDITOR" (strict fit, but its language model was trained on Zodiac letters containing that phrase);
+- maddiedreese's route reading (already audited by fadihathwa: 728 rival phrases fit the same route);
+- dstampher's map-triangle geometry;
+- Insphare's NEIL ? G KING;
+- Nightlightsea's "A ONE K MANY M" (5 slips under the standard transcription).
+
+## Methods
+
+- **Solver** ([src/sa.c](src/sa.c)): simulated annealing over the key, scored by a letters-only 5-gram model with interpolated absolute-discount smoothing. Effort: 8–10 restarts × 150,000–400,000 moves per ciphertext. On planted 87-letter simple-substitution English it recovers 100% of letters (median).
+- **Language models** ([src/build_lm.py](src/build_lm.py), [src/fetch_corpus.sh](src/fetch_corpus.sh)): Project Gutenberg texts, 90% for training and 10% held out. Planted plaintexts are drawn only from the held-out part. I/J and U/V are merged in planted Dorabella texts, as in Elgar's 24-cell table.
+- **Nulls** ([src/shuffles.py](src/shuffles.py)): plain shuffles, and uniformly random *doublet-preserving* shuffles (Altschul–Erickson, sampled exactly through Wilson's algorithm), which keep every adjacent glyph pair and so every pen habit.
+- **Tests** ([src/exp.py](src/exp.py), [src/analyze.py](src/analyze.py)): p_exc uses the real cipher's *best* run out of 8 seeds. This is conservative: it favours *not* excluding.
+- **Compute**: every grid job runs on GitHub Actions ([.github/workflows/grid.yml](.github/workflows/grid.yml)); job specifications are in [jobs/](jobs/), and raw shard outputs are attached to the workflow runs.
+
+## Limitations
+
+- An exclusion holds only for the plaintext model tested: letters-only n-grams of 19th-century prose. A message in heavy dialect, private abbreviations, music or a code book is outside every row.
+- "Excluded" means excluded *at this search effort*. More effort can only raise planted scores and the real cipher's score alike; the grid fixes both.
+- The homophonic row shows a failure of method, not a property of the cipher.
+- Transcription: 17 of 87 glyphs are read differently by at least one published source. Exclusions marked "all variants" survive every reading, but none of these readings may be the right one.
+- The structural conditional tests use swap-MCMC samples that hold one statistic exactly fixed. They are not exact permutation tests.
+- Two habits in the hand do not identify the mechanism. They are equally compatible with a doodle, a melody or an enciphering procedure.
+
+## Reproduce
+
+```sh
+sh src/fetch_corpus.sh                    # corpora + language models (or download release lm-v1)
+gcc -O3 -o src/sa src/sa.c -lm
+python3 src/exp.py --cls mono --lang en --out results/raw/test/mono-en.s1.json
+python3 src/analyze.py results/raw/test
+python3 src/structure.py 2000             # structural replication
+python3 src/zodiac_fit.py                 # Z13/Z32 fit rates
+python3 src/unicity.py
+```
+
+## Credits
+
+The Dorabella transcriptions are by Hauer, Choi, Hindle, Smallwood & Kondrak (2021/2025), Hartmeier (2017), Pelling (2012), Schmeh (2018), cjager13 (2026) and bugfishtm (2026). The Zodiac transcriptions use David Oranchak's scheme, via winchxyz/zodiac-z13-z32 (CC BY 4.0). The ledgers summarise the work of every project cited in them. Code is MIT-licensed; data and text are CC BY 4.0.

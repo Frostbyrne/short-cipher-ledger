@@ -96,6 +96,10 @@ int main(int argc, char **argv){
     lm = malloc(LMSZ * sizeof(float));
     if (fread(lm, sizeof(float), LMSZ, f) != (size_t)LMSZ){ fprintf(stderr, "short lm\n"); return 1; }
     fclose(f);
+    if (argc > 7){  // optional noisy channel: each letter replaced by a uniform random letter w.p. e
+        double e = atof(argv[7]);
+        if (e > 0) for (long i = 0; i < LMSZ; i++) lm[i] = (float)log10((1 - e) * pow(10.0, lm[i]) + e / 26.0);
+    }
     int mono = strcmp(argv[3], "mono") == 0;
     int R = atoi(argv[4]); long IT = atol(argv[5]); rs = strtoull(argv[6], 0, 10) * 2654435761ULL + 88172645463325252ULL;
     static char line[1 << 16];

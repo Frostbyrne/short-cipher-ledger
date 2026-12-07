@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this ledger, its data or its tools, please cite it as below."
+title: "Short Cipher Ledger: a power-calibrated audit of what is ruled out for the Dorabella cipher and the Zodiac Z13 and Z32 ciphers"
+authors:
+  - name: "Frostbyrne"
+date-released: 2026-12-07
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Frostbyrne/short-cipher-ledger"
+url: "https://frostbyrne.github.io/short-cipher-ledger/"
+keywords: [cryptanalysis, historical ciphers, Dorabella, Elgar, Zodiac, Z13, Z32, unicity distance, replication]

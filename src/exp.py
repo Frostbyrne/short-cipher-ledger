@@ -93,11 +93,14 @@ def encipher(pt, cls, rng):
     raise ValueError(cls)
 
 
+CHANNEL = 0.0
+
+
 def solve(cts, lang, cls, restarts, iters, seed, order=5):
     lm = f'{HERE}/../data/lm/{lang}.{order}.bin'
     mode = cls
     inp = '\n'.join(' '.join(map(str, c)) for c in cts) + '\n'
-    r = subprocess.run([f'{HERE}/sa', lm, str(order), mode, str(restarts), str(iters), str(seed)],
+    r = subprocess.run([f'{HERE}/sa', lm, str(order), mode, str(restarts), str(iters), str(seed), str(CHANNEL)],
                        input=inp, capture_output=True, text=True, check=True)
     res = []
     for line in r.stdout.strip('\n').split('\n'):
@@ -125,9 +128,10 @@ def main():
     ap.add_argument('--nnull', type=int, default=200); ap.add_argument('--nplant', type=int, default=200)
     ap.add_argument('--seeds', type=int, default=5)
     ap.add_argument('--restarts', type=int, default=8); ap.add_argument('--iters', type=int, default=150000)
-    ap.add_argument('--pre', default='none'); ap.add_argument('--seed', type=int, default=1); ap.add_argument('--out', required=True)
+    ap.add_argument('--pre', default='none'); ap.add_argument('--channel', type=float, default=0.0); ap.add_argument('--seed', type=int, default=1); ap.add_argument('--out', required=True)
     ap.add_argument('--conc', default=f'{HERE}/../data/dorabella/concordance.json')
     a = ap.parse_args()
+    global CHANNEL; CHANNEL = a.channel
     rng = random.Random(a.seed)
     V = load_variants(a.conc); ref = V['Hauer_2025']
     t0 = time.time()

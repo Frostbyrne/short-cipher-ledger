@@ -1,0 +1,17 @@
+MIT License (code) / CC BY 4.0 (data, results and write-up)
+
+Copyright (c) 2026 Frostbyrne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the
+software in this repository (src/, site/*.js, site/*.html) to deal in the software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the software, subject to the condition that
+this notice is included in all copies or substantial portions of the software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Data, result files, research notes and the write-up (data/, results/, research/, README.md,
+site/index.html) are licensed under Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). Third-party transcriptions in
+data/dorabella/concordance.json and data/zodiac/ are credited to their authors there; the
+Zodiac files derive from winchxyz/zodiac-z13-z32 (CC BY 4.0) using David Oranchak's
+transcription scheme.

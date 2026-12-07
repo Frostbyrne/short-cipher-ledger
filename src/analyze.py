@@ -43,7 +43,7 @@ for name, shards in sorted(by.items()):
                           'p_exc': (1 + sum(x <= max(v) for x in ps)) / (1 + len(ps))}
     rows.append(row)
 
-json.dump(rows, open(root.rstrip('/') + '.json', 'w'), indent=1)
+json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', os.path.basename(root.rstrip('/')) + '.json'), 'w'), indent=1)
 print('| hypothesis | power (99%) | solver acc. | planted med | null(doublet) med | real med | p_det plain | p_det doublet | p_exc (real max vs planted) | worst variant p_exc |')
 print('|---|---|---|---|---|---|---|---|---|---|')
 for r in rows:
