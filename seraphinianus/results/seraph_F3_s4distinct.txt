@@ -1,0 +1,11 @@
+Codex: pages 303 tokens 42393 {'S1': 5144.4, 'S2': 0.825, 'S3': 2.019, 'S5': -0.831, 'S6': 0.219, 'S4': 1.273}
+  F3 iid Zipf lexicon V=5000,a=0.8: matched 2/6 failed=['S1', 'S2', 'S3', 'S6'] S1=3.1e+03 S2=0.489 S3=0.894 S4=1 S5=-0.747 S6=0.0227
+  F3 iid Zipf lexicon V=5000,a=1.0: matched 3/6 failed=['S1', 'S2', 'S6'] S1=2.25e+03 S2=0.559 S3=1.03 S4=0.997 S5=-0.887 S6=0.0157
+  F3 iid Zipf lexicon V=5000,a=1.2: matched 2/6 failed=['S1', 'S2', 'S5', 'S6'] S1=1.38e+03 S2=0.606 S3=1.03 S4=1.01 S5=-1.08 S6=0.00486
+  F3 iid Zipf lexicon V=20000,a=0.8: matched 3/6 failed=['S2', 'S5', 'S6'] S1=5.11e+03 S2=0.721 S3=1.03 S4=0.981 S5=-0.701 S6=0.00853
+  F3 iid Zipf lexicon V=20000,a=1.0: matched 2/6 failed=['S1', 'S2', 'S3', 'S6'] S1=3.31e+03 S2=0.719 S3=0.977 S4=1 S5=-0.886 S6=0.00481
+  F3 iid Zipf lexicon V=20000,a=1.2: matched 1/6 failed=['S1', 'S2', 'S3', 'S5', 'S6'] S1=1.8e+03 S2=0.702 S3=0.978 S4=1.02 S5=-1.07 S6=0.00177
+  F3 iid Zipf lexicon V=50000,a=0.8: matched 4/6 failed=['S5', 'S6'] S1=6.18e+03 S2=0.812 S3=1.27 S4=1.02 S5=-0.66 S6=0.00413
+  F3 iid Zipf lexicon V=50000,a=1.0: matched 5/6 failed=['S6'] S1=3.92e+03 S2=0.779 S3=1.09 S4=1 S5=-0.904 S6=0.0029
+  F3 iid Zipf lexicon V=50000,a=1.2: matched 1/6 failed=['S1', 'S2', 'S3', 'S5', 'S6'] S1=1.97e+03 S2=0.735 S3=1 S4=0.992 S5=-1.07 S6=0.00138
+=> F3 iid Zipf lexicon: compatible=False (best V=50000,a=1.0, 5/6), calibration_pass=True

@@ -1,0 +1,29 @@
+Codex: pages 303 tokens 42393 {'S1': 5144.4, 'S2': 0.825, 'S3': 2.019, 'S5': -0.831, 'S6': 0.219, 'S4': 0.815}
+  F4 self-citation W=10,m=0.3,r=0.02: matched 1/6 failed=['S1', 'S2', 'S3', 'S4', 'S5'] S1=2.55e+03 S2=0.45 S3=139 S4=1.94 S5=-0.679 S6=0.257
+  F4 self-citation W=10,m=0.3,r=0.1: matched 2/6 failed=['S1', 'S2', 'S3', 'S5'] S1=2.83e+03 S2=0.477 S3=98.1 S4=1.27 S5=-0.68 S6=0.243
+  F4 self-citation W=10,m=0.3,r=0.3: matched 3/6 failed=['S2', 'S3', 'S5'] S1=3.67e+03 S2=0.546 S3=40.6 S4=0.966 S5=-0.604 S6=0.236
+  F4 self-citation W=10,m=0.6,r=0.02: matched 3/6 failed=['S2', 'S5', 'S6'] S1=4.97e+03 S2=0.612 S3=127 S4=1.12 S5=-0.466 S6=0.514
+  F4 self-citation W=10,m=0.6,r=0.1: matched 2/6 failed=['S2', 'S3', 'S5', 'S6'] S1=4.98e+03 S2=0.626 S3=73.8 S4=0.855 S5=-0.517 S6=0.477
+  F4 self-citation W=10,m=0.6,r=0.3: matched 2/6 failed=['S2', 'S3', 'S5', 'S6'] S1=5.15e+03 S2=0.67 S3=31.1 S4=0.8 S5=-0.593 S6=0.41
+  F4 self-citation W=10,m=0.9,r=0.02: matched 2/6 failed=['S1', 'S3', 'S5', 'S6'] S1=7e+03 S2=0.811 S3=24.9 S4=0.72 S5=-0.504 S6=0.749
+  F4 self-citation W=10,m=0.9,r=0.1: matched 2/6 failed=['S1', 'S3', 'S5', 'S6'] S1=7.02e+03 S2=0.816 S3=28.6 S4=0.578 S5=-0.531 S6=0.709
+  F4 self-citation W=10,m=0.9,r=0.3: matched 2/6 failed=['S1', 'S3', 'S5', 'S6'] S1=6.76e+03 S2=0.826 S3=15.4 S4=0.671 S5=-0.594 S6=0.596
+  F4 self-citation W=50,m=0.3,r=0.02: matched 2/6 failed=['S1', 'S2', 'S3', 'S4'] S1=2.41e+03 S2=0.462 S3=23.3 S4=4.73 S5=-0.751 S6=0.251
+  F4 self-citation W=50,m=0.3,r=0.1: matched 1/6 failed=['S1', 'S2', 'S3', 'S4', 'S5'] S1=2.9e+03 S2=0.484 S3=21.7 S4=3.52 S5=-0.662 S6=0.253
+  F4 self-citation W=50,m=0.3,r=0.3: matched 2/6 failed=['S2', 'S3', 'S4', 'S5'] S1=3.62e+03 S2=0.544 S3=9.42 S4=2.01 S5=-0.618 S6=0.236
+  F4 self-citation W=50,m=0.6,r=0.02: matched 1/6 failed=['S2', 'S3', 'S4', 'S5', 'S6'] S1=4.78e+03 S2=0.614 S3=16.5 S4=2.69 S5=-0.528 S6=0.514
+  F4 self-citation W=50,m=0.6,r=0.1: matched 1/6 failed=['S2', 'S3', 'S4', 'S5', 'S6'] S1=5.08e+03 S2=0.637 S3=17.9 S4=2.16 S5=-0.513 S6=0.494
+  F4 self-citation W=50,m=0.6,r=0.3: matched 1/6 failed=['S2', 'S3', 'S4', 'S5', 'S6'] S1=5.22e+03 S2=0.674 S3=7.48 S4=1.41 S5=-0.596 S6=0.422
+  F4 self-citation W=50,m=0.9,r=0.02: matched 2/6 failed=['S1', 'S4', 'S5', 'S6'] S1=7.15e+03 S2=0.816 S3=8.03 S4=1.42 S5=-0.494 S6=0.775
+  F4 self-citation W=50,m=0.9,r=0.1: matched 2/6 failed=['S1', 'S3', 'S5', 'S6'] S1=7.17e+03 S2=0.82 S3=7.34 S4=1.11 S5=-0.505 S6=0.731
+  F4 self-citation W=50,m=0.9,r=0.3: matched 2/6 failed=['S1', 'S3', 'S5', 'S6'] S1=6.72e+03 S2=0.827 S3=3.46 S4=0.927 S5=-0.599 S6=0.608
+  F4 self-citation W=200,m=0.3,r=0.02: matched 2/6 failed=['S1', 'S2', 'S4', 'S6'] S1=2.21e+03 S2=0.447 S3=4.6 S4=4.76 S5=-0.802 S6=0.335
+  F4 self-citation W=200,m=0.3,r=0.1: matched 1/6 failed=['S1', 'S2', 'S3', 'S4', 'S5'] S1=2.85e+03 S2=0.476 S3=6.5 S4=5.14 S5=-0.665 S6=0.281
+  F4 self-citation W=200,m=0.3,r=0.3: matched 3/6 failed=['S2', 'S4', 'S5'] S1=3.61e+03 S2=0.547 S3=3.21 S4=3.6 S5=-0.63 S6=0.238
+  F4 self-citation W=200,m=0.6,r=0.02: matched 2/6 failed=['S2', 'S4', 'S5', 'S6'] S1=4.81e+03 S2=0.617 S3=4.74 S4=4.61 S5=-0.519 S6=0.348
+  F4 self-citation W=200,m=0.6,r=0.1: matched 2/6 failed=['S2', 'S4', 'S5', 'S6'] S1=5.05e+03 S2=0.631 S3=4.4 S4=4.15 S5=-0.51 S6=0.327
+  F4 self-citation W=200,m=0.6,r=0.3: matched 3/6 failed=['S2', 'S4', 'S5'] S1=5.18e+03 S2=0.673 S3=2.39 S4=2.73 S5=-0.603 S6=0.279
+  F4 self-citation W=200,m=0.9,r=0.02: matched 2/6 failed=['S1', 'S4', 'S5', 'S6'] S1=7.21e+03 S2=0.82 S3=2.84 S4=2.42 S5=-0.482 S6=0.35
+  F4 self-citation W=200,m=0.9,r=0.1: matched 2/6 failed=['S1', 'S4', 'S5', 'S6'] S1=6.93e+03 S2=0.819 S3=2.06 S4=1.92 S5=-0.539 S6=0.348
+  F4 self-citation W=200,m=0.9,r=0.3: matched 3/6 failed=['S1', 'S4', 'S5'] S1=6.79e+03 S2=0.828 S3=1.72 S4=1.43 S5=-0.591 S6=0.297
+=> F4 self-citation: compatible=False (best W=200,m=0.9,r=0.3, 3/6), calibration_pass=True

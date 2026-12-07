@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Codex Seraphinianus: which process wrote the body text?</title><link rel="stylesheet" href="style.css"></head><body><main><p><a href="index.html">← Short Cipher Ledger</a></p><h1>Codex Seraphinianus: which process could have written the body text?</h1>
+<p>Part of the <a href="https://frostbyrne.github.io/short-cipher-ledger/">Short Cipher Ledger</a>. <strong>Pre-registered</strong>: the protocol (<a href="https://github.com/Frostbyrne/short-cipher-ledger/blob/master/seraphinianus/PREREG.md">PREREG.md</a>, sha256 <code>a06fdb84…</code>) was committed in <code>cdd6d06</code> before any statistic was computed on the Codex text.</p>
+<p>Luigi Serafini's <em>Codex Seraphinianus</em> (1981) is written in an invented script. Serafini has said the script means nothing and felt like automatic writing. Wagner (2026) showed the body text behaves unlike natural language. This study asks the follow-up question with controls that are structured but not linguistic: <strong>which generative process reproduces all of the body text's word-level statistics at once?</strong></p>
+<h2>Results (primary, as pre-registered)</h2>
+<p>The Codex body text, as measured by Ponzi's OCR (303 pages, 42,393 word tokens after removing uncertain tokens), averaged over 20 windows of 10,000 tokens or 60 pages:</p>
+<table>
+<thead>
+<tr>
+<th>statistic</th>
+<th>Codex</th>
+<th>natural language (best: Latin)</th>
+<th>character Markov, order 4</th>
+<th>i.i.d. Zipf lexicon (best: V=50,000, a=1.0)</th>
+<th>self-citation (best: W=200, m=0.9, r=0.3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 types per 10k tokens</td>
+<td>5,144</td>
+<td>4,807</td>
+<td>5,514</td>
+<td>3,915</td>
+<td>6,791 ✗</td>
+</tr>
+<tr>
+<td>S2 hapax share</td>
+<td>0.825</td>
+<td>0.725 ✗</td>
+<td>0.842</td>
+<td>0.779</td>
+<td>0.828</td>
+</tr>
+<tr>
+<td>S3 reduplication / chance</td>
+<td>2.02</td>
+<td>0.23 ✗</td>
+<td>1.48</td>
+<td>1.09</td>
+<td>1.72</td>
+</tr>
+<tr>
+<td>S4 page locality (see note)</td>
+<td>0.82</td>
+<td>1.14</td>
+<td>0.75</td>
+<td>0.85</td>
+<td>1.43 ✗</td>
+</tr>
+<tr>
+<td>S5 Zipf slope</td>
+<td>−0.83</td>
+<td>−0.71</td>
+<td>−0.82</td>
+<td>−0.90</td>
+<td>−0.59 ✗</td>
+</tr>
+<tr>
+<td>S6 near-repeats within 50 tokens</td>
+<td>0.219</td>
+<td>n/a</td>
+<td>0.182</td>
+<td>0.003 ✗</td>
+<td>0.297</td>
+</tr>
+<tr>
+<td><strong>family verdict</strong></td>
+<td></td>
+<td><strong>incompatible</strong> (best of 6 languages matches 3/5)</td>
+<td><strong>compatible</strong> (orders 3 and 4 match 6/6)</td>
+<td><strong>incompatible</strong> (best of 9 matches 5/6)</td>
+<td><strong>incompatible</strong> (best of 27 matches 3/6)</td>
+</tr>
+</tbody>
+</table>
+<p>✗ marks a statistic outside the 3-standard-deviation band. Calibration (an independent regeneration of each family's best member must pass against it) succeeded for all four families, so none of the verdicts is unreliable by the pre-registered rule.</p>
+<p><strong>Scored against the pre-registered predictions:</strong>
+1. <strong>F1 (natural language) incompatible: confirmed.</strong> No language comes close on reduplication (0.06–0.78 across the six, against 2.02) or hapax share (0.60–0.73 against 0.83). This agrees with Wagner (2026).
+2. <strong>F3 (i.i.d. lexicon) incompatible on S6: confirmed.</strong> A bag of words has almost no near-repeats (0.003 against 0.219).
+3. <strong>F4 (self-citation) compatible, the main hypothesis: FALSIFIED.</strong> Copying from recent words with modification produces the near-repeats but also strong page locality, a flat Zipf curve and too many types. Across all 27 parameter settings, no member matches more than 3 of 6 statistics.
+4. <strong>F2 (character Markov chain) incompatible: FALSIFIED.</strong> A chain of order 3 or 4 over the Codex's own pen strokes, with no lexicon and no memory beyond four strokes, reproduces all six statistics, including the reduplication excess and the near-repeat rate.</p>
+<p><strong>What this means.</strong> The body text's word-level statistics are what a <em>short-memory</em> stroke-by-stroke process produces: the next stroke depends on the last few, with no stored vocabulary and no copying from earlier text. That fits Serafini's description of automatic writing better than either a language or the copy-and-modify mechanism proposed for other asemic texts. It does <strong>not</strong> prove the text is meaningless. A language written in an unusual stroke encoding could in principle look like this, but no natural language tested does.</p>
+<p><strong>Caveats.</strong>
+- The character chain was trained on the Codex itself, so it has an in-sample advantage. An order-4 chain over strokes can partly reproduce frequent word fragments. "No lexicon" here means no word list and no memory of earlier words, not zero knowledge of the hand's habits.
+- S4 note: the implementation of "random page pairs" sometimes pairs a page with itself, which inflates the baseline. Memoryless processes therefore score about 0.75–0.85 rather than 1. Every text was measured the same way, so the comparison holds. The Codex's 0.82 therefore does not mean anti-locality. The sensitivity rerun below, with distinct pairs, measures it properly.</p>
+<h2>Sensitivity analysis: corrected page-locality statistic</h2>
+<p>All four families were rerun with S4 computed on random pairs of <em>distinct</em> pages. <strong>Every family verdict is unchanged:</strong> F1, F3 and F4 incompatible, F2 compatible, and calibration passes for all four.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Codex</th>
+<th>character Markov (orders 1–4)</th>
+<th>i.i.d. lexicon (best)</th>
+<th>natural languages</th>
+<th>self-citation (best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S4, distinct pairs</td>
+<td><strong>1.27</strong> (window sd 0.22)</td>
+<td>0.97–1.01</td>
+<td>1.00</td>
+<td>1.12–1.56</td>
+<td>up to 8.1</td>
+</tr>
+</tbody>
+</table>
+<p>With the corrected statistic, memoryless processes score 1.0, as they should. The Codex shows weak page locality (1.27), within noise of both the memoryless processes and the natural languages. That fits Wagner's finding of no vocabulary shift at section boundaries. Copying from a long memory (self-citation with W = 200) produces far stronger locality than the Codex has, which is a further reason that family fails.</p>
+<h2>Deviations from the pre-registration</h2>
+<ol>
+<li><strong>Generator bug fixed before use.</strong> In the first run, the fresh-word routine shared by F3 and F4 started from a context that never occurs in the Codex, so every "fresh" word was the same fallback string. The run was stopped and fixed (each word now starts from a real word-boundary context), and F1–F4 were rerun. No F3 or F4 result from the buggy run is used. F1 and F2 do not use that routine; their first-run verdicts were the same.</li>
+<li><strong>S6 is computed with an exact, faster algorithm</strong> (substitution wildcards plus deletion keys over a sliding 50-token window). It returned the same count as the pre-registered pairwise definition on 200 random test sequences.</li>
+<li>
+<p><strong>Each family runs as a separate process</strong>, because the shared machine limits job length. This has no effect on the results.</p>
+</li>
+<li>
+<p><strong>Sensitivity analysis added after the primary run:</strong> S4 recomputed with distinct page pairs, prompted by the bias found in the S4 implementation. It is reported separately and does not replace the primary result.</p>
+</li>
+</ol>
+<h2>Data and licence</h2>
+<p>The analysis uses Ponzi's 2023 neural-network OCR transliteration (pinned commit <code>6bc7c93</code>, sha256 <code>a0df6dc7…52c5a6</code>). The book is in copyright (Serafini is alive) and the transliteration carries no licence, so <strong>neither is redistributed</strong>. Only code and derived statistics are published. The transliteration encodes pen strokes rather than glyphs, which is why every statistic is defined at word level. Ponzi's own training labels show an 18% character disagreement (Furini 2026). OCR noise of that kind <em>lowers</em> exact-repeat statistics, so it cannot create the reduplication excess.</p></main></body></html>

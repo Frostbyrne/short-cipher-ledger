@@ -1,0 +1,8 @@
+Codex: pages 303 tokens 42393 {'S1': 5144.4, 'S2': 0.825, 'S3': 2.019, 'S5': -0.831, 'S6': 0.219, 'S4': 1.273}
+  F1 natural language en: matched 1/5 failed=['S1', 'S2', 'S3', 'S5'] S1=2.12e+03 S2=0.595 S3=0.156 S4=1.17 S5=-1.05
+  F1 natural language fr: matched 1/5 failed=['S1', 'S2', 'S3', 'S5'] S1=2.08e+03 S2=0.601 S3=0.209 S4=1.19 S5=-1.08
+  F1 natural language de: matched 1/5 failed=['S1', 'S2', 'S3', 'S5'] S1=2.55e+03 S2=0.646 S3=0.775 S4=1.24 S5=-1.01
+  F1 natural language it: matched 2/5 failed=['S1', 'S2', 'S3'] S1=2.65e+03 S2=0.647 S3=0.0607 S4=1.12 S5=-0.957
+  F1 natural language es: matched 1/5 failed=['S1', 'S2', 'S3', 'S5'] S1=2.5e+03 S2=0.645 S3=0.199 S4=1.18 S5=-0.969
+  F1 natural language la: matched 3/5 failed=['S2', 'S3'] S1=4.81e+03 S2=0.725 S3=0.231 S4=1.56 S5=-0.714
+=> F1 natural language: compatible=False (best la, 3/5), calibration_pass=True

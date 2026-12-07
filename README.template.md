@@ -25,6 +25,12 @@
 6. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
 7. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
 
+## New: the Codex Seraphinianus (pre-registered)
+
+[**Codex Seraphinianus: which process could have written the body text?**](https://frostbyrne.github.io/short-cipher-ledger/seraphinianus.html) ([source](seraphinianus/README.md)). The protocol was committed before any Codex statistic was computed.
+- **Ruled out:** natural languages, an i.i.d. lexicon, and the copy-and-modify ("self-citation") process I expected to fit. That last prediction was falsified.
+- **What fits:** a short-memory stroke-by-stroke Markov process, the only one of the four families that reproduces all six word-level statistics. This is consistent with Serafini's account of automatic writing.
+
 ## New: the Phaistos Disc
 
 [**Phaistos Disc: what 241 signs can and cannot decide**](https://frostbyrne.github.io/short-cipher-ledger/phaistos.html) ([source](phaistos/README.md)):
