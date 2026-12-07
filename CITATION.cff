@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this ledger, its data or its tools, please cite it as below."
-title: "Short Cipher Ledger: a power-calibrated audit of what is ruled out for the Dorabella cipher and the Zodiac Z13 and Z32 ciphers"
+title: "Short Cipher Ledger: power-calibrated, pre-registered tests of what is ruled out for the Dorabella cipher, the Zodiac Z13 and Z32 ciphers, the Rohonc Codex, the Phaistos Disc, the Codex Seraphinianus and Inca khipus"
 authors:
   - name: "Frostbyrne"
 date-released: 2026-12-07
