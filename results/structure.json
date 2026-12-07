@@ -1,6 +1,7 @@
 {
  "observed": {
   "Hauer_2025": {
+   "axis_share": 41,
    "halfturn": 13,
    "halfturn_any": 27,
    "same_arc_flip": 0.5652173913043478,
@@ -8,6 +9,7 @@
    "best_split": 18
   },
   "Hartmeier_2017": {
+   "axis_share": 43,
    "halfturn": 13,
    "halfturn_any": 29,
    "same_arc_flip": 0.5652173913043478,
@@ -15,6 +17,7 @@
    "best_split": 18
   },
   "Pelling_2012": {
+   "axis_share": 39,
    "halfturn": 12,
    "halfturn_any": 26,
    "same_arc_flip": 0.5217391304347826,
@@ -22,6 +25,7 @@
    "best_split": 18
   },
   "cjager13_2026": {
+   "axis_share": 42,
    "halfturn": 13,
    "halfturn_any": 26,
    "same_arc_flip": 0.5652173913043478,
@@ -29,6 +33,7 @@
    "best_split": 18
   },
   "bugfishtm_2026_primary": {
+   "axis_share": 39,
    "halfturn": 10,
    "halfturn_any": 25,
    "same_arc_flip": 0.45454545454545453,
@@ -36,6 +41,7 @@
    "best_split": 20
   },
   "bugfishtm_2026_corrected": {
+   "axis_share": 39,
    "halfturn": 12,
    "halfturn_any": 26,
    "same_arc_flip": 0.5217391304347826,
@@ -45,6 +51,14 @@
  },
  "p": {
   "shuffle": {
+   "axis_share": {
+    "Hauer_2025": 0.0009995002498750624,
+    "Hartmeier_2017": 0.0004997501249375312,
+    "Pelling_2012": 0.001999000499750125,
+    "cjager13_2026": 0.0004997501249375312,
+    "bugfishtm_2026_primary": 0.001999000499750125,
+    "bugfishtm_2026_corrected": 0.001999000499750125
+   },
    "halfturn": {
     "Hauer_2025": 0.0004997501249375312,
     "Hartmeier_2017": 0.0004997501249375312,
@@ -87,6 +101,14 @@
    }
   },
   "eng_random": {
+   "axis_share": {
+    "Hauer_2025": 0.0004997501249375312,
+    "Hartmeier_2017": 0.0004997501249375312,
+    "Pelling_2012": 0.0004997501249375312,
+    "cjager13_2026": 0.0004997501249375312,
+    "bugfishtm_2026_primary": 0.0004997501249375312,
+    "bugfishtm_2026_corrected": 0.0004997501249375312
+   },
    "halfturn": {
     "Hauer_2025": 0.001999000499750125,
     "Hartmeier_2017": 0.001999000499750125,
@@ -129,6 +151,14 @@
    }
   },
   "eng_notebook": {
+   "axis_share": {
+    "Hauer_2025": 0.0004997501249375312,
+    "Hartmeier_2017": 0.0004997501249375312,
+    "Pelling_2012": 0.0009995002498750624,
+    "cjager13_2026": 0.0004997501249375312,
+    "bugfishtm_2026_primary": 0.0009995002498750624,
+    "bugfishtm_2026_corrected": 0.0009995002498750624
+   },
    "halfturn": {
     "Hauer_2025": 0.009495252373813094,
     "Hartmeier_2017": 0.009495252373813094,
@@ -171,6 +201,14 @@
    }
   },
   "cond_halfturn": {
+   "axis_share": {
+    "Hauer_2025": 0.10978043912175649,
+    "Hartmeier_2017": 0.03792415169660679,
+    "Pelling_2012": 0.2934131736526946,
+    "cjager13_2026": 0.0658682634730539,
+    "bugfishtm_2026_primary": 0.2934131736526946,
+    "bugfishtm_2026_corrected": 0.2934131736526946
+   },
    "halfturn": {
     "Hauer_2025": 0.3912175648702595,
     "Hartmeier_2017": 0.3912175648702595,
@@ -211,10 +249,61 @@
     "bugfishtm_2026_primary": 0.005988023952095809,
     "bugfishtm_2026_corrected": 0.005988023952095809
    }
+  },
+  "cond_axis": {
+   "axis_share": {
+    "Hauer_2025": 1.0,
+    "Hartmeier_2017": 0.001996007984031936,
+    "Pelling_2012": 1.0,
+    "cjager13_2026": 0.001996007984031936,
+    "bugfishtm_2026_primary": 1.0,
+    "bugfishtm_2026_corrected": 1.0
+   },
+   "halfturn": {
+    "Hauer_2025": 0.07584830339321358,
+    "Hartmeier_2017": 0.07584830339321358,
+    "Pelling_2012": 0.1377245508982036,
+    "cjager13_2026": 0.07584830339321358,
+    "bugfishtm_2026_primary": 0.3532934131736527,
+    "bugfishtm_2026_corrected": 0.1377245508982036
+   },
+   "halfturn_any": {
+    "Hauer_2025": 0.01996007984031936,
+    "Hartmeier_2017": 0.005988023952095809,
+    "Pelling_2012": 0.04790419161676647,
+    "cjager13_2026": 0.04790419161676647,
+    "bugfishtm_2026_primary": 0.08183632734530938,
+    "bugfishtm_2026_corrected": 0.04790419161676647
+   },
+   "same_arc_flip": {
+    "Hauer_2025": 0.041916167664670656,
+    "Hartmeier_2017": 0.041916167664670656,
+    "Pelling_2012": 0.10578842315369262,
+    "cjager13_2026": 0.041916167664670656,
+    "bugfishtm_2026_primary": 0.25748502994011974,
+    "bugfishtm_2026_corrected": 0.10578842315369262
+   },
+   "wv_cross": {
+    "Hauer_2025": 0.003992015968063872,
+    "Hartmeier_2017": 0.003992015968063872,
+    "Pelling_2012": 0.003992015968063872,
+    "cjager13_2026": 0.003992015968063872,
+    "bugfishtm_2026_primary": 0.011976047904191617,
+    "bugfishtm_2026_corrected": 0.003992015968063872
+   },
+   "best_split": {
+    "Hauer_2025": 0.003992015968063872,
+    "Hartmeier_2017": 0.003992015968063872,
+    "Pelling_2012": 0.003992015968063872,
+    "cjager13_2026": 0.003992015968063872,
+    "bugfishtm_2026_primary": 0.013972055888223553,
+    "bugfishtm_2026_corrected": 0.003992015968063872
+   }
   }
  },
  "mean": {
   "shuffle": {
+   "axis_share": 25.6195,
    "halfturn": 5.2095,
    "halfturn_any": 12.595,
    "same_arc_flip": 0.22363855897469084,
@@ -222,6 +311,7 @@
    "best_split": 32.291
   },
   "eng_random": {
+   "axis_share": 20.9625,
    "halfturn": 3.5865,
    "halfturn_any": 10.914,
    "same_arc_flip": 0.14180510160657384,
@@ -229,6 +319,7 @@
    "best_split": 32.6235
   },
   "eng_notebook": {
+   "axis_share": 25.8065,
    "halfturn": 5.9305,
    "halfturn_any": 15.399,
    "same_arc_flip": 0.20725323451629374,
@@ -236,11 +327,20 @@
    "best_split": 32.458
   },
   "cond_halfturn": {
+   "axis_share": 36.982,
    "halfturn": 11.766,
    "halfturn_any": 27.0,
    "same_arc_flip": 0.44907979509297813,
    "wv_cross": 30.1,
    "best_split": 28.402
+  },
+  "cond_axis": {
+   "axis_share": 41.0,
+   "halfturn": 8.682,
+   "halfturn_any": 20.37,
+   "same_arc_flip": 0.39769251003655887,
+   "wv_cross": 28.314,
+   "best_split": 25.762
   }
  }
 }

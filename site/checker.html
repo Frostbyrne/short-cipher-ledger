@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short-cipher claim checker: Dorabella, Z13, Z32</title>
+<link rel="stylesheet" href="style.css">
+<script src="lm4.js"></script><script src="dora_data.js"></script><script src="zod_data.js"></script>
+</head><body><main>
+<p><a href="index.html">← Short Cipher Ledger</a></p>
+<h1>Claim checker</h1>
+<p>Paste a proposed decipherment. The checker asks the question every claim has to survive:
+<b>does your reading beat what the same freedom produces from meaningless text?</b>
+It runs entirely in your browser; nothing is sent anywhere.</p>
+
+<h2>Dorabella</h2>
+<p>Transcription: <select id="dv"></select>. Enter 87 letters, one per glyph, in reading order (spaces and punctuation are ignored).</p>
+<textarea id="dp" rows="3" placeholder="87 letters, one per glyph"></textarea>
+<p>Search effort per copy: <select id="eff"><option value="40000">quick</option><option value="100000" selected>standard</option><option value="400000">thorough</option></select>
+Shuffled copies: <select id="nnull"><option>10</option><option selected>20</option><option>50</option></select>
+<button id="dgo">Check</button></p>
+<div id="dout"></div>
+
+<h2>Zodiac Z13 / Z32</h2>
+<p><select id="zc"><option value="z13">Z13 (13 symbols)</option><option value="z32">Z32 (32 symbols)</option></select>
+Enter one letter per cipher symbol, in the order written.</p>
+<textarea id="zp" rows="2" placeholder="e.g. 13 letters for Z13"></textarea>
+<p><button id="zgo">Check</button></p>
+<div id="zout"></div>
+
+<h2>How to read the result</h2>
+<ul>
+<li><b>Slips</b>: the number of letters you would have to change so that every repeated symbol stands for the same letter.
+A real simple-substitution solution has 0 slips (or a handful of documented encipherment errors).</li>
+<li><b>Fluency</b>: mean log<sub>10</sub> probability of each letter given the three before it under an English letter model (higher is more English-like).
+Ordinary English scores about −0.6 to −0.9; random letters score below −1.8.</li>
+<li><b>Dorabella null</b>: the same hill-climbing search is run on doublet-preserving shuffles of the cipher.
+These shuffles keep every adjacent glyph pair, so they keep Elgar's pen habits but carry no message.
+If the best decrypts of the shuffles are as fluent as your reading, then the reading is what the method finds in nonsense.</li>
+<li><b>Zodiac</b>: Z13 and Z32 are shorter than their unicity distance, so many English texts fit any pattern.
+The checker reports how often a random stretch of English fits at least as well as your text.</li>
+</ul>
+<p class="small">Method details, code and the full grid of tested hypotheses: <a href="https://github.com/Frostbyrne/short-cipher-ledger">github.com/Frostbyrne/short-cipher-ledger</a>.</p>
+</main>
+<script>
+// ---------- LM ----------
+const LMQ = Uint8Array.from(atob(window.LM4), c => c.charCodeAt(0));
+const LM = new Float32Array(LMQ.length); for (let i = 0; i < LMQ.length; i++) LM[i] = window.LM4_LO * (1 - LMQ[i] / 255);
+function fluency(p){ let s = 0, n = 0; for (let i = 0; i + 4 <= p.length; i++){ s += LM[((p[i]*26 + p[i+1])*26 + p[i+2])*26 + p[i+3]]; n++; } return s / n; }
+const L2I = s => [...s.toUpperCase().replace(/[^A-Z]/g, '')].map(c => c.charCodeAt(0) - 65);
+let rs = 88172645463325252n; // xorshift via Math.random seeding is fine for a demo; use Math.random
+const rnd = n => Math.floor(Math.random() * n);
+// ---------- solver: annealing simple / homophonic substitution ----------
+function solve(ct, S, mono, iters, restarts){
+  let best = -1e9, bestKey = null; const n = ct.length, NW = n - 3;
+  const p = new Int32Array(n);
+  for (let r = 0; r < restarts; r++){
+    let key = new Int32Array(Math.max(S, 26));
+    if (mono){ const perm = [...Array(26).keys()]; for (let i = 25; i > 0; i--){ const j = rnd(i+1); [perm[i], perm[j]] = [perm[j], perm[i]]; } key = Int32Array.from(perm); }
+    else for (let s = 0; s < S; s++) key[s] = rnd(26);
+    const sc = () => { for (let i = 0; i < n; i++) p[i] = key[ct[i]]; let s = 0; for (let i = 0; i < NW; i++) s += LM[((p[i]*26 + p[i+1])*26 + p[i+2])*26 + p[i+3]]; return s; };
+    let cur = sc(); const T0 = 0.08 * NW;
+    for (let it = 0; it < iters; it++){
+      const T = T0 * (1 - it / iters) + 1e-6;
+      let a = rnd(S), b, old;
+      if (mono){ b = rnd(26); if (a === b) continue; [key[a], key[b]] = [key[b], key[a]]; }
+      else { old = key[a]; key[a] = rnd(26); if (key[a] === old) continue; }
+      const ns = sc();
+      if (ns >= cur || Math.random() < Math.exp((ns - cur) / T)){ cur = ns; if (cur > best){ best = cur; bestKey = Int32Array.from(key); } }
+      else { if (mono) [key[a], key[b]] = [key[b], key[a]]; else key[a] = old; }
+    }
+  }
+  return {score: best / NW, pt: ct.map(c => String.fromCharCode(65 + bestKey[c])).join('')};
+}
+// ---------- doublet-preserving shuffle (Altschul-Erickson via Wilson) ----------
+function doublet(seq){
+  const out = new Map(); for (let i = 0; i + 1 < seq.length; i++){ if (!out.has(seq[i])) out.set(seq[i], []); out.get(seq[i]).push(seq[i+1]); }
+  const end = seq[seq.length - 1], inT = new Set([end]), nxt = new Map();
+  for (const v of new Set(seq)){ let u = v; while (!inT.has(u)){ const t = out.get(u); nxt.set(u, t[rnd(t.length)]); u = nxt.get(u); } u = v; while (!inT.has(u)){ inT.add(u); u = nxt.get(u); } }
+  const order = new Map();
+  for (const [v, t0] of out){ const t = t0.slice(); if (v !== end){ t.splice(t.indexOf(nxt.get(v)), 1); } for (let i = t.length - 1; i > 0; i--){ const j = rnd(i+1); [t[i], t[j]] = [t[j], t[i]]; } if (v !== end) t.push(nxt.get(v)); order.set(v, t); }
+  const ptr = new Map(), res = [seq[0]]; let u = seq[0];
+  for (let k = 1; k < seq.length; k++){ const i = ptr.get(u) || 0; ptr.set(u, i + 1); u = order.get(u)[i]; res.push(u); }
+  return res;
+}
+// ---------- consistency ----------
+function slips(ct, p){
+  const by = new Map(); ct.forEach((c, i) => { if (!by.has(c)) by.set(c, []); by.get(c).push(p[i]); });
+  let s = 0, owners = new Map();
+  for (const [c, ls] of by){ const cnt = {}; ls.forEach(l => cnt[l] = (cnt[l] || 0) + 1); const [ml, mc] = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]; s += ls.length - mc; owners.set(ml, (owners.get(ml) || 0) + 1); }
+  let homophones = 0; for (const v of owners.values()) if (v > 1) homophones += v - 1;
+  return {slips: s, homophones};
+}
+// ---------- Dorabella UI ----------
+const dv = document.getElementById('dv'); Object.keys(DORA_T).forEach(k => dv.add(new Option(k, k)));
+document.getElementById('dgo').onclick = async () => {
+  const out = document.getElementById('dout'); const toks = DORA_T[dv.value];
+  const ids = {}; const ct = toks.map(t => ids[t] ??= Object.keys(ids).length); const S = Object.keys(ids).length;
+  const p = L2I(document.getElementById('dp').value);
+  if (p.length !== 87){ out.innerHTML = `<p class="bad">${p.length} letters entered; a one-letter-per-glyph reading needs exactly 87. Readings that drop, add or reorder glyphs need their own null model, with the same freedom given to the shuffled copies.</p>`; return; }
+  const sl = slips(ct, p), fl = fluency(p), mono = sl.homophones === 0;
+  const iters = +document.getElementById('eff').value, N = +document.getElementById('nnull').value;
+  out.innerHTML = `<p>Slips: <b>${sl.slips}</b> · letters with more than one glyph: <b>${sl.homophones}</b> (${mono ? 'simple substitution' : 'homophonic'}) · fluency: <b>${fl.toFixed(3)}</b></p><p id="prog">Running the same search on the real cipher and ${N} shuffled copies…</p>`;
+  await new Promise(r => setTimeout(r, 30));
+  const real = solve(ct, S, mono, iters, 4); const nulls = [];
+  for (let k = 0; k < N; k++){ nulls.push(solve(doublet(ct), S, mono, iters, 4).score); document.getElementById('prog').textContent = `shuffled copy ${k+1}/${N}…`; await new Promise(r => setTimeout(r, 0)); }
+  nulls.sort((a, b) => a - b); const beat = nulls.filter(x => x >= fl).length;
+  const verdict = (sl.slips > 0) ? `<p class="bad">The reading is not even self-consistent: ${sl.slips} glyph(s) would have to stand for two different letters. Any decrypt with that freedom proves nothing.</p>`
+    : (beat > 0 ? `<p class="bad">${beat} of ${N} meaningless shuffled copies gave decrypts at least as fluent as your reading (p ≈ ${((beat + 1) / (N + 1)).toFixed(2)}). The method finds readings like this in nonsense.</p>`
+      : `<p class="good">Your reading is more fluent than the best decrypt of all ${N} shuffled copies (p &lt; ${(1 / (N + 1)).toFixed(3)} at this effort). That is necessary, not sufficient. Next: does it survive a held-out check (for example, predicting a disputed glyph before looking), and is it more fluent than ordinary English would be by chance?</p>`);
+  document.getElementById('prog').outerHTML = verdict + `<p class="small">Best search result on the real cipher: ${real.score.toFixed(3)} (<code>${real.pt}</code>). Shuffled copies: median ${nulls[N >> 1].toFixed(3)}, max ${nulls[N - 1].toFixed(3)}.</p>`;
+};
+// ---------- Zodiac UI ----------
+const ZRATE = {z13: {0: 4.8e-7, 1: 7.7e-5, 2: 2.3e-3, 3: 3.9e-2}, z32: {0: 2.8e-4, 1: 1.25e-2, 2: 1.9e-1, 3: 1}};
+document.getElementById('zgo').onclick = () => {
+  const c = document.getElementById('zc').value, ct = [...ZOD[c]], p = L2I(document.getElementById('zp').value), out = document.getElementById('zout');
+  if (p.length !== ct.length){ out.innerHTML = `<p class="bad">${p.length} letters entered; ${c.toUpperCase()} has ${ct.length} symbols.</p>`; return; }
+  const sl = slips(ct, p); const r = ZRATE[c][Math.min(sl.slips, 3)];
+  out.innerHTML = `<p>Slips: <b>${sl.slips}</b> · fluency ${fluency(p).toFixed(3)}</p>
+  <p class="${r > 1e-6 ? 'bad' : ''}">About <b>${r < 1e-3 ? r.toExponential(1) : (100 * r).toFixed(1) + '%'}</b> of random ${ct.length}-letter stretches of English fit ${c.toUpperCase()}'s repeat pattern with ${sl.slips} or fewer slips.
+  ${c === 'z13' ? 'Independent work (winchxyz 2026) estimates roughly 1,500 English strings fit Z13 exactly, and millions of names once filler letters are allowed.' : 'Independent work (winchxyz 2026) estimates 10^6 to 10^19 English texts fit Z32 exactly.'}
+  A fit, however apt it sounds, cannot single out one answer unless it comes with information from outside the cipher that was fixed in advance.</p>`;
+};
+</script></body></html>

@@ -1,0 +1,97 @@
+{
+ "z13": {
+  "n": 13,
+  "distinct": 8,
+  "repeat_classes": [
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    4,
+    6,
+    8
+   ],
+   [
+    7,
+    12
+   ]
+  ],
+  "rate_homophonic": {
+   "0": 0.0,
+   "1": 7.666666666666667e-05,
+   "2": 0.00226,
+   "3": 0.038696666666666664,
+   "4": 0.30177,
+   "5": 1.0
+  },
+  "rate_simple": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.00032,
+   "3": 0.006853333333333334,
+   "4": 0.06401333333333334,
+   "5": 0.2996433333333333
+  }
+ },
+ "z32": {
+  "n": 32,
+  "distinct": 29,
+  "repeat_classes": [
+   [
+    0,
+    25
+   ],
+   [
+    1,
+    31
+   ],
+   [
+    5,
+    13
+   ]
+  ],
+  "rate_homophonic": {
+   "0": 0.00028,
+   "1": 0.012496666666666666,
+   "2": 0.18607666666666667,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "rate_simple": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  }
+ },
+ "candidates": {
+  "z32: nibzard 2026 dominant reading": {
+   "plaintext": "ORSANFRANCALIFPLEASERUSHTOEDITOR",
+   "slips_homophonic": 0,
+   "slips_simple": 14
+  },
+  "z32: maddiedreese 2026 (in its own route order)": {
+   "plaintext": "THREEANDTHREEEIGHTHSRADIANSSIXIN",
+   "slips_homophonic": 3,
+   "slips_simple": 21
+  },
+  "z32: dstampher 2026 primary (DMW 2019 phrase)": {
+   "plaintext": "INTHREEANDTHREEEIGHTHSRADIANSTEN",
+   "slips_homophonic": 0,
+   "slips_simple": 19
+  },
+  "z13: Nightlightsea 2026": {
+   "plaintext": "AONEKMANYMANY",
+   "slips_homophonic": 5,
+   "slips_simple": 7
+  }
+ }
+}
