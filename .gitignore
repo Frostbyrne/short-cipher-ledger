@@ -10,3 +10,8 @@ rohonc/data/kt/
 rohonc/data/raw_2014/
 rohonc/data/bible/
 rohonc/data/gut/
+phaistos/data/aegean_dl/
+phaistos/data/units/
+phaistos/.venv/
+phaistos/src/sa_gen
+phaistos/research/raw/

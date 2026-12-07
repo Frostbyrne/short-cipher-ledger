@@ -1,0 +1,70 @@
+{
+ "linearb (syllabary, 73 signs in corpus)": {
+  "true_inventory": 73,
+  "types_median": 49,
+  "types_5": 36,
+  "types_95": 56,
+  "p_ge_45": 0.711,
+  "p_45pm3": 0.288,
+  "chao1_median": 58.0,
+  "ratio_median": 0.7945205479452054,
+  "ratio_5": 0.5966514459665144,
+  "ratio_95": 1.0582191780821917
+ },
+ "lineara (syllabary, 61 signs in corpus)": {
+  "true_inventory": 61,
+  "types_median": 47,
+  "types_5": 43,
+  "types_95": 51,
+  "p_ge_45": 0.85,
+  "p_45pm3": 0.6225,
+  "chao1_median": 53.333333333333336,
+  "ratio_median": 0.8743169398907105,
+  "ratio_5": 0.7795992714025501,
+  "ratio_95": 1.1131147540983608
+ },
+ "cypriot (syllabary, 53 signs in corpus)": {
+  "true_inventory": 53,
+  "types_median": 45,
+  "types_5": 40,
+  "types_95": 48,
+  "p_ge_45": 0.5335,
+  "p_45pm3": 0.911,
+  "chao1_median": 49.083333333333336,
+  "ratio_median": 0.9261006289308177,
+  "ratio_5": 0.8136792452830188,
+  "ratio_95": 1.0943396226415094
+ },
+ "en letters (alphabet, 26)": {
+  "true_inventory": 26,
+  "types_median": 22,
+  "types_5": 21,
+  "types_95": 24,
+  "p_ge_45": 0.0,
+  "p_45pm3": 0.0,
+  "chao1_median": 23.0,
+  "ratio_median": 0.8846153846153846,
+  "ratio_5": 0.8076923076923077,
+  "ratio_95": 1.0961538461538463
+ },
+ "la letters (alphabet, 26)": {
+  "true_inventory": 26,
+  "types_median": 21,
+  "types_5": 19,
+  "types_95": 23,
+  "p_ge_45": 0.0,
+  "p_45pm3": 0.0,
+  "chao1_median": 21.25,
+  "ratio_median": 0.8173076923076923,
+  "ratio_5": 0.7307692307692307,
+  "ratio_95": 1.0192307692307692
+ },
+ "disc_calibrated_inventory": {
+  "chao1": 50.06,
+  "median": 56.98104697986577,
+  "interval_90": [
+   45.67885222381635,
+   74.57918367346939
+  ]
+ }
+}

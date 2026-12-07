@@ -1,0 +1,7 @@
+Owens key on the Disc, LM=train80: score -2.352, permutation p = 0.0588; values absent from Linear A LM vocabulary: ['dwa', 'jo', 'no', 'pe', 'qi', 'rai', 'rju', 'so', 'swi', 'twe', 'ze', 'zo']
+  power at 100% of signs correct: 0.94
+  power at 80% of signs correct: 0.77
+  power at 60% of signs correct: 0.55
+  power at 40% of signs correct: 0.23
+  power at 20% of signs correct: 0.09
+Owens key on the Disc, LM=all: score -2.392, permutation p = 0.0620; values absent from Linear A LM vocabulary: ['dwa', 'jo', 'no', 'pe', 'qi', 'rai', 'rju', 'so', 'swi', 'twe', 'ze', 'zo']

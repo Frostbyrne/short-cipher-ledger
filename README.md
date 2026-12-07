@@ -25,6 +25,13 @@
 6. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
 7. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
 
+## New: the Phaistos Disc
+
+[**Phaistos Disc: what 241 signs can and cannot decide**](https://frostbyrne.github.io/short-cipher-ledger/phaistos.html) ([source](phaistos/README.md)):
+- **Script and inventory.** A plain alphabet is excluded. The full sign inventory is about 57 (90% interval 46–75).
+- **Unknown-key decipherment is out of reach.** Even with the right language and its whole corpus, a 241-sign syllabic substitution with unknown values is mostly unrecoverable (power 3% against pair-preserving shuffles), so free-value decipherments are statistically empty.
+- **Owens's Minoan key** fails a matched-null test (p = 0.059), with measured power 0.77–0.94 for a mostly correct key.
+
 ## New: the Rohonc Codex
 
 [**Rohonc Codex: what the sign statistics alone can and cannot rule out**](https://frostbyrne.github.io/short-cipher-ledger/rohonc.html) ([source](rohonc/README.md)). Using two independent transcriptions, and only statistics that do not depend on which sign means what:

@@ -1,0 +1,1 @@
+lineara: train syllables 2528, A=61; solver accuracy median 0.09; power(99%) 0.03; planted median -1.509, null median -1.507; Disc best -1.335, Disc-shuffle median -1.365; p_det(Disc vs its shuffles) 0.164; p_exc 1.000
