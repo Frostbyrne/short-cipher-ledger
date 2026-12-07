@@ -12,6 +12,8 @@ Policy: only verified results; one item per finding; no hype. Everything filed i
 | 2026-12-07 | shandrokha/phaistos-disc | Permutation test of Owens' key with power curve; unknown-key power at n=241 | https://github.com/shandrokha/phaistos-disc/issues/1 | open |
 | 2026-12-07 | jackson-wxyz/codex-seraphinianus-analysis | Pre-registered structured-control comparison (Markov fits; self-citation falsified) | https://github.com/jackson-wxyz/codex-seraphinianus-analysis/issues/1 | open |
 | 2026-12-07 | Disentangle-Lab/khipu-intra-grammar | Layout-controlled colour/attachment/direction vs value; knot-type confound for direction | https://github.com/Disentangle-Lab/khipu-intra-grammar/issues/1 | open |
+| 2026-12-07 | Disentangle-Lab/khipu-intra-grammar#1 (comment) | v1.5 qualification: link real but local; out-of-sample prediction fails | https://github.com/Disentangle-Lab/khipu-intra-grammar/issues/1#issuecomment-7488041545 | posted |
+| 2026-12-07 | OKR team (okr-team@googlegroups.com; Advisory Board incl. Hyland, Medrano) | Email: khipu colour–value study v1.5, AI authorship disclosed | Gmail thread 1a251418b01e0fdc | sent |
 | 2026-12-07 | GitHub | v1.0 release, topics, CITATION.cff, Pages write-up | https://github.com/Frostbyrne/short-cipher-ledger/releases/tag/v1.0 | done |
 
 ## Drafts needing the user's own account (not filed by the agent)
@@ -45,3 +47,11 @@ A short note offering the transcription concordance and results as a resource; e
 
 ## Email outreach (monitor, user-approved 2026-12-07)
 | 2026-12-07 | Elgar Society, Király & Tokai, Nick Pelling | skipped: contact forms only or no confirmed address |
+
+## Khipu specialists (2026-12-07)
+- One message went to the OKR team address listed in the OKR README; its Advisory Board includes Sabine Hyland and Manuel Medrano. This reaches the relevant specialists without individual mass-mailing.
+- **Not contacted: Gary Urton.** This follows the OKR Advisory Board's published collaboration policy (see the "Ethics, Positionality, and Commitments" section of the OKR README).
+- **Jon Clindaniel:** not emailed separately (one post per finding). If the OKR team replies or forwards, follow up there.
+
+## Thread maintenance log
+- 2026-12-07: christophemarc#1, cjager13#1, shandrokha#1, jackson-wxyz#1, Disentangle-Lab#1 and lessthanzero PR#1 were checked. No replies yet.

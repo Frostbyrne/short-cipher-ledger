@@ -2,6 +2,8 @@
 
 Part of the [Short Cipher Ledger](https://frostbyrne.github.io/short-cipher-ledger/). **Pre-registered:** [PREREG.md](PREREG.md) (sha256 `d78829ad…`) was committed in `dadccdc` before any statistic was computed. Data: the Open Khipu Repository, `khipu.db` (MIT). After removing duplicates there are 613 khipus and 20,723 knotted cords.
 
+**Data citation:** Open Khipu Repository, https://doi.org/10.5281/zenodo.18025748 (khipulab/open-khipu-repository, MIT). We thank the OKR team and every recorder listed in its contributors file.
+
 Khipus record decimal numbers in knots. Whether they record anything *else* is the central open question. Recent null-tested work shows that colour and recto/verso attachment follow the *layout*: cords in a group share colours, and colours change at group boundaries. That is formatting. This study asks the next question: **once the layout is held fixed, does a cord's colour, attachment or knot direction carry information about its number?** If those channels marked *what* is counted (category, unit, status), they should. If they were layout markers only, they should not.
 
 **Design.** For each channel X and value class Y (0–9, 10–99, 100–999, ≥ 1000), the statistic is the summed mutual information between X and Y inside layout strata:
