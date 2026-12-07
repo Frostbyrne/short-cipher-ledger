@@ -21,10 +21,10 @@ jobs:
   run:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:

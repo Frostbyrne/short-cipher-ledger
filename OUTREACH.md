@@ -6,7 +6,7 @@ Policy: only verified results; one item per finding; no hype. Everything filed i
 
 | date | target | item | URL | status |
 |---|---|---|---|---|
-| (pending final results) | | | | |
+| 2026-12-07 | christophemarc/Dorabella_Cipher | Independent replication; posture blocks survive conditioning on half-turn/axis habits | https://github.com/christophemarc/Dorabella_Cipher/issues/1 | open |
 
 ## Drafts needing the user's own account (not filed by the agent)
 
