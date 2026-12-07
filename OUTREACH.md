@@ -30,3 +30,12 @@ Same text as above, shortened.
 
 ### 4. The Elgar Society (journal editor)
 A short note offering the transcription concordance and results as a resource; email from the user only.
+
+## Rohonc Codex drafts (2026-12-07)
+
+### 5. Email to Levente Zoltán Király and Gábor Tokai (user's account only)
+**Subject:** Independent statistical check of the Rohonc script type, using your public transcription
+> Dear Dr Király, dear Dr Tokai — thank you for making your transcription available through rechnitzer-kodex.hu so that claims can be verified. I used it, alongside the anonymous 2014 open transcription, for a key-independent test of the script-type hypotheses that have been proposed for the codex. In short: no letter-by-letter reading is compatible with the sign statistics of either transcription (any alphabetic model needs at least ~150, typically 400–1,200, whole-word signs), and a Brahmi-type abugida (Singh) is excluded outright. This independently supports your code-system interpretation. The transcription itself is not redistributed: only derived statistics and the fetching code are public, and the fetch ran at 2 s per request. Write-up: https://frostbyrne.github.io/short-cipher-ledger/rohonc.html. I would be glad to correct anything you think misrepresents your data, and to take the derived results down if you prefer.
+
+### 6. Cipher Mysteries (Nick Pelling): comment on a Rohonc post
+> A key-independent test of the old Rohonc "readings": using only shape-blind statistics on two independent transcriptions (2014 open and Király & Tokai), no letter-by-letter reading can fit (Nyíri, Enăchiuc), and Singh's Brahmi-type Hindi is excluded at both sign granularities. Any alphabetic model needs hundreds of whole-word signs, which fits K&T's code system. Calibrated against planted texts; includes a withdrawn near-miss (numeral strokes faked an exclusion). https://frostbyrne.github.io/short-cipher-ledger/rohonc.html
