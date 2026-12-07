@@ -1,0 +1,3 @@
+colour [C]: 198 khipus; BH-significant at q=0.05: 6; khipus with positive excess: 84 (42%); top-5 khipus hold 41% of positive excess
+colour [P]: 274 khipus; BH-significant at q=0.05: 31; khipus with positive excess: 178 (65%); top-5 khipus hold 24% of positive excess
+att [P]: 48 khipus; BH-significant at q=0.05: 3; khipus with positive excess: 28 (58%); top-5 khipus hold 59% of positive excess

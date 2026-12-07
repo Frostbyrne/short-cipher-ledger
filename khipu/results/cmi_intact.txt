@@ -1,0 +1,5 @@
+cords with knots: 20723; intact: 17166
+E4 intact colour [C]: strata 1047, cords 5512, khipus 180, excess 0.0394 bits/cord, p = 0.0005
+E4 intact colour [P]: strata 821, cords 11804, khipus 251, excess 0.0798 bits/cord, p = 0.0005
+E4 intact att [C]: strata 97, cords 770, khipus 37, excess 0.0097 bits/cord, p = 0.2544
+E4 intact att [P]: strata 177, cords 1527, khipus 44, excess 0.0461 bits/cord, p = 0.0005

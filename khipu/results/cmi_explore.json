@@ -1,0 +1,44 @@
+{
+ "E1 single-knot direction vs value class (value>=10)|C": {
+  "strata": 15,
+  "cords": 114,
+  "khipus": 14,
+  "excess_bits_per_cord": 0.04682008370298338,
+  "p": 0.07846076961519241
+ },
+ "E1 single-knot direction vs value class (value>=10)|P": {
+  "strata": 37,
+  "cords": 467,
+  "khipus": 26,
+  "excess_bits_per_cord": 0.0208557278218457,
+  "p": 0.05747126436781609
+ },
+ "E2 long-knot direction vs value class|C": {
+  "strata": 51,
+  "cords": 207,
+  "khipus": 20,
+  "excess_bits_per_cord": 0.05541962296064123,
+  "p": 0.02948525737131434
+ },
+ "E2 long-knot direction vs value class|P": {
+  "strata": 91,
+  "cords": 1664,
+  "khipus": 40,
+  "excess_bits_per_cord": 0.020419301674238673,
+  "p": 0.0034982508745627187
+ },
+ "E3 single-knot direction vs number of decimal places|C": {
+  "strata": 12,
+  "cords": 107,
+  "khipus": 12,
+  "excess_bits_per_cord": 0.033024453661493626,
+  "p": 0.13843078460769614
+ },
+ "E3 single-knot direction vs number of decimal places|P": {
+  "strata": 30,
+  "cords": 347,
+  "khipus": 20,
+  "excess_bits_per_cord": 0.008818054924563619,
+  "p": 0.26286856571714146
+ }
+}

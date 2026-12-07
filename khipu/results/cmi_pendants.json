@@ -1,0 +1,30 @@
+{
+ "colour|C": {
+  "strata": 521,
+  "cords": 3514,
+  "khipus": 127,
+  "excess_bits_per_cord": 0.052228594432398696,
+  "p": 0.0004997501249375312
+ },
+ "colour|P": {
+  "strata": 493,
+  "cords": 3926,
+  "khipus": 115,
+  "excess_bits_per_cord": 0.043617012659561805,
+  "p": 0.0004997501249375312
+ },
+ "att|C": {
+  "strata": 86,
+  "cords": 675,
+  "khipus": 33,
+  "excess_bits_per_cord": -0.005658137140946367,
+  "p": 0.6261869065467266
+ },
+ "att|P": {
+  "strata": 152,
+  "cords": 1289,
+  "khipus": 39,
+  "excess_bits_per_cord": 0.059995321116537624,
+  "p": 0.0004997501249375312
+ }
+}

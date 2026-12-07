@@ -1,0 +1,7 @@
+NB    strong yellowish brown n=  121 residual -0.251 value classes   null 99% [-0.135, +0.138] <-- outside
+MB    moderate brown         n=  365 residual -0.134 value classes   null 99% [-0.060, +0.060] <-- outside
+B     moderate yellowish bro n=  129 residual -0.099 value classes   null 99% [-0.099, +0.102] 
+DB    deep brown             n=  114 residual -0.006 value classes   null 99% [-0.077, +0.081] 
+AB    light brown            n=  712 residual -0.004 value classes   null 99% [-0.042, +0.039] 
+KB    dark brown             n=  121 residual +0.049 value classes   null 99% [-0.117, +0.115] 
+W     white                  n= 1127 residual +0.078 value classes   null 99% [-0.031, +0.029] <-- outside

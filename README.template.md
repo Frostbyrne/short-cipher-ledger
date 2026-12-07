@@ -25,6 +25,13 @@
 6. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
 7. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
 
+## New: Inca khipus (pre-registered)
+
+[**Inca khipus: do cord colour, attachment or knot direction say anything about the number?**](https://frostbyrne.github.io/short-cipher-ledger/khipu.html) ([source](khipu/README.md)). Open Khipu Repository, 613 de-duplicated khipus.
+- **Colour.** With the layout held fixed, colour still co-varies with a cord's number: white cords tend to carry larger numbers than the brown cords beside them. The effect is carried by a subset of khipus (31 across at least eight sites at homologous positions).
+- **Knot direction.** Its apparent signal is mostly mechanical: single and long knots were tied differently.
+- **Predictions.** Four of my six pre-registered predictions failed, and the write-up says so.
+
 ## New: the Codex Seraphinianus (pre-registered)
 
 [**Codex Seraphinianus: which process could have written the body text?**](https://frostbyrne.github.io/short-cipher-ledger/seraphinianus.html) ([source](seraphinianus/README.md)). The protocol was committed before any Codex statistic was computed.

@@ -1,0 +1,5 @@
+level-1 intact knotted pendants: 7898 of 20723
+E5 pendants colour [C]: strata 521, cords 3514, khipus 127, excess 0.0522 bits/cord, p = 0.0005
+E5 pendants colour [P]: strata 493, cords 3926, khipus 115, excess 0.0436 bits/cord, p = 0.0005
+E5 pendants att [C]: strata 86, cords 675, khipus 33, excess -0.0057 bits/cord, p = 0.6262
+E5 pendants att [P]: strata 152, cords 1289, khipus 39, excess 0.0600 bits/cord, p = 0.0005

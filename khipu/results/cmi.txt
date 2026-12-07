@@ -1,0 +1,7 @@
+khipus kept 613, knotted cords 20723
+colour C: strata 1346, cords 7371, khipus 198; excess 290.1 bits (0.0394/cord); p = 0.0005 *; power {0.02: 1.0, 0.05: 1.0, 0.1: 1.0, 0.2: 1.0}; MDE 0.02
+colour P: strata 964, cords 14800, khipus 274; excess 1199.6 bits (0.0811/cord); p = 0.0005 *; power {0.02: 1.0, 0.05: 1.0, 0.1: 1.0, 0.2: 1.0}; MDE 0.02
+att    C: strata 104, cords 853, khipus 39; excess 15.9 bits (0.0187/cord); p = 0.0895 ; power {0.02: 0.0, 0.05: 0.0, 0.1: 0.02, 0.2: 0.18}; MDE None
+att    P: strata 192, cords 1742, khipus 48; excess 89.8 bits (0.0516/cord); p = 0.0005 *; power {0.02: 1.0, 0.05: 1.0, 0.1: 1.0, 0.2: 1.0}; MDE 0.02
+dir    C: strata 295, cords 1903, khipus 81; excess 300.1 bits (0.1577/cord); p = 0.0005 *; power {0.02: 1.0, 0.05: 1.0, 0.1: 1.0, 0.2: 1.0}; MDE 0.02
+dir    P: strata 341, cords 6806, khipus 129; excess 846.5 bits (0.1244/cord); p = 0.0005 *; power {0.02: 1.0, 0.05: 1.0, 0.1: 1.0, 0.2: 1.0}; MDE 0.02
