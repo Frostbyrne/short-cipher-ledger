@@ -30,6 +30,7 @@
 [**Inca khipus: do cord colour, attachment or knot direction say anything about the number?**](https://frostbyrne.github.io/short-cipher-ledger/khipu.html) ([source](khipu/README.md)). Open Khipu Repository, 613 de-duplicated khipus.
 - **Colour.** With the layout held fixed, colour still co-varies with a cord's number: white cords tend to carry larger numbers than the brown cords beside them. The effect is carried by a subset of khipus (31 across at least eight sites at homologous positions).
 - **Knot direction.** Its apparent signal is mostly mechanical: single and long knots were tied differently.
+- **v1.5 (pre-registered): the link is real but local.** It is robust to dropping any collection, to the colour-coding scheme and to Holm correction across 13 tests. But it does **not** predict magnitude at unseen sites (accuracy 0.51, p = 0.19), so colour looks like a locally assigned category label, not a shared code.
 - **Predictions.** Four of my six pre-registered predictions failed, and the write-up says so.
 
 ## New: the Codex Seraphinianus (pre-registered)

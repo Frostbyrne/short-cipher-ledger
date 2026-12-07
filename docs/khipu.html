@@ -343,6 +343,249 @@
 - OKR is a historical database with recorder-dependent coverage.
 - Value classes are coarse.
 - The obvious next step is replication on the cleaned Khipu Field Guide build. A reading of the six and thirty-one khipus named above by khipu specialists would be the most informative check.</p>
+<h2>v1.5: does the colour–value link generalise? (pre-registered, <a href="https://github.com/Frostbyrne/short-cipher-ledger/blob/master/khipu/PREREG2.md">PREREG2.md</a>, sha256 <code>bd50e47c…</code>, commit <code>5e23a40</code>)</h2>
+<p>All analyses below use intact level-1 pendants (7,898 knotted cords).</p>
+<h3>A. Out-of-sample prediction: <strong>fails</strong> (prediction ✗)</h3>
+<ul>
+<li><strong>Set-up.</strong> Khipus were split into 5 folds by provenance (or by recorder when provenance is unknown), so no site spans training and test. Each colour's magnitude score was learned on training sites only.</li>
+<li><strong>Task.</strong> On <em>unseen sites</em>, for pairs of cords in the same cord group with different colours and different values: which cord holds the larger number?</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>held-out pairs</th>
+<th>held-out khipus</th>
+<th>accuracy</th>
+<th>95% CI (bootstrap over khipus)</th>
+<th>permutation null mean</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14,826</td>
+<td>153</td>
+<td><strong>0.512</strong></td>
+<td>0.467–0.569</td>
+<td>0.500</td>
+<td>0.19</td>
+</tr>
+</tbody>
+</table>
+<p>Calibration is poor. The Brier score is 0.257, worse than the 0.25 of a coin, and the reliability bins below show predicted confidence carries no information about actual accuracy:</p>
+<table>
+<thead>
+<tr>
+<th>predicted P(correct)</th>
+<th>observed accuracy</th>
+<th>pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.508</td>
+<td>0.386</td>
+<td>2,973</td>
+</tr>
+<tr>
+<td>0.536</td>
+<td>0.632</td>
+<td>3,041</td>
+</tr>
+<tr>
+<td>0.557</td>
+<td>0.571</td>
+<td>3,037</td>
+</tr>
+<tr>
+<td>0.596</td>
+<td>0.463</td>
+<td>3,100</td>
+</tr>
+<tr>
+<td>0.667</td>
+<td>0.500</td>
+<td>3,004</td>
+</tr>
+</tbody>
+</table>
+<p><strong>By the pre-registered rule, colour does not predict magnitude at sites the model has not seen.</strong></p>
+<h3>B. Robustness of the in-sample link: <strong>holds</strong> (predictions ✓)</h3>
+<table>
+<thead>
+<tr>
+<th>collection left out (B1)</th>
+<th>khipus</th>
+<th>excess (bits per cord)</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leymebamba</td>
+<td>19</td>
+<td>0.048</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>unknown</td>
+<td>52</td>
+<td>0.060</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>Ica</td>
+<td>21</td>
+<td>0.051</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>Pachacamac</td>
+<td>17</td>
+<td>0.056</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>Incahuasi</td>
+<td>51</td>
+<td>0.058</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>Armatambo, Huaca San Pedro</td>
+<td>11</td>
+<td>0.056</td>
+<td>0.0005</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>B2, coarse colour scheme:</strong> five lightness classes from the ISCC–NBS RGB values replace the Ascher codes. Excess 0.033 bits per cord, p = 0.0005.</li>
+<li><strong>B3, multiple comparisons:</strong> with Holm correction across every colour test run in this project, <strong>13 of 13 survive</strong> at family-wise 0.05.</li>
+</ul>
+<h3>C. Mechanism</h3>
+<p><strong>C1.</strong> For each colour, its cords' residual relative to the other cords of the same group (cord groups with at least 2 cords; colours with at least 100 cords). Columns: log₁₀(value + 1), and the share of cords with a digit in each decimal place. † marks values outside the 99% within-group permutation band.</p>
+<table>
+<thead>
+<tr>
+<th>colour</th>
+<th>cords</th>
+<th>log₁₀ value</th>
+<th>has units</th>
+<th>has tens</th>
+<th>has hundreds</th>
+<th>has thousands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dark grayish brown (CB)</td>
+<td>116</td>
+<td>-0.104 <strong>†</strong></td>
+<td>-0.001</td>
+<td>+0.013</td>
+<td>-0.060 <strong>†</strong></td>
+<td>-0.018</td>
+</tr>
+<tr>
+<td>strong yellowish brown (NB)</td>
+<td>276</td>
+<td>-0.100 <strong>†</strong></td>
+<td>+0.019</td>
+<td>-0.020</td>
+<td>-0.052 <strong>†</strong></td>
+<td>-0.034 <strong>†</strong></td>
+</tr>
+<tr>
+<td>moderate brown (MB)</td>
+<td>705</td>
+<td>-0.062 <strong>†</strong></td>
+<td>+0.001</td>
+<td>-0.017</td>
+<td>-0.025 <strong>†</strong></td>
+<td>-0.019 <strong>†</strong></td>
+</tr>
+<tr>
+<td>moderate yellowish brown (B)</td>
+<td>322</td>
+<td>-0.048 <strong>†</strong></td>
+<td>+0.028 <strong>†</strong></td>
+<td>-0.024</td>
+<td>-0.014</td>
+<td>+0.009</td>
+</tr>
+<tr>
+<td>light yellowish brown (YB)</td>
+<td>167</td>
+<td>-0.028</td>
+<td>+0.011</td>
+<td>-0.003</td>
+<td>-0.012</td>
+<td>-0.027 <strong>†</strong></td>
+</tr>
+<tr>
+<td>deep brown (DB)</td>
+<td>251</td>
+<td>-0.014</td>
+<td>+0.020</td>
+<td>-0.068 <strong>†</strong></td>
+<td>+0.023</td>
+<td>-0.000</td>
+</tr>
+<tr>
+<td>light brown (AB)</td>
+<td>1,420</td>
+<td>-0.004</td>
+<td>-0.003</td>
+<td>-0.003</td>
+<td>+0.006</td>
+<td>-0.002</td>
+</tr>
+<tr>
+<td>grayish green (GG)</td>
+<td>120</td>
+<td>+0.001</td>
+<td>-0.002</td>
+<td>-0.071</td>
+<td>+0.028</td>
+<td>-0.021</td>
+</tr>
+<tr>
+<td>deep yellowish brown (LB)</td>
+<td>278</td>
+<td>+0.014</td>
+<td>-0.007</td>
+<td>+0.024 <strong>†</strong></td>
+<td>+0.008</td>
+<td>-0.005</td>
+</tr>
+<tr>
+<td>dark brown (KB)</td>
+<td>283</td>
+<td>+0.020</td>
+<td>-0.007</td>
+<td>+0.007</td>
+<td>+0.005</td>
+<td>+0.009</td>
+</tr>
+<tr>
+<td>white (W)</td>
+<td>2,557</td>
+<td>+0.034 <strong>†</strong></td>
+<td>+0.002</td>
+<td>+0.009 <strong>†</strong></td>
+<td>+0.010 <strong>†</strong></td>
+<td>+0.014 <strong>†</strong></td>
+</tr>
+</tbody>
+</table>
+<p>White cords carry larger numbers and more often occupy the tens, hundreds and thousands places. Several browns (dark greyish, strong yellowish, moderate and moderate yellowish brown) carry smaller numbers and rarely reach hundreds or thousands. The units place hardly differs. The link is about <strong>magnitude, the number of decimal places used</strong>, which fits a category label that constrains how large a count can be.</p>
+<p><strong>C2, consistency across khipus (prediction ✗).</strong> In khipus with at least 5 white and at least 5 brown cords sharing cord groups, white cords average larger values in <strong>37 of 59</strong> khipus (63%). The sign test gives p = 0.067: a majority, but not a clear or significant one.</p>
+<h3>What v1.5 changes</h3>
+<p>The colour–value link is <strong>real but local</strong>.
+- <strong>Real.</strong> Inside khipus it is robust to dropping any collection, to the colour-coding scheme, to cord level and damage, and to correction across all 13 colour tests.
+- <strong>Local.</strong> It does not transfer. A colour's meaning for magnitude learned at some sites predicts nothing at others, and even white &gt; brown holds in only about 63% of khipus.</p>
+<p>The most economical reading is that <strong>colour worked as a category label whose assignment was set khipu by khipu, or site by site, rather than as a shared Andean code</strong>: different record-keepers used different colours for the categories that came in larger or smaller quantities. That limits what colour alone can decode. It also points to where the next evidence must come from: within-site comparisons (Incahuasi, Puruchuco, Santa Valley) where colour conventions may be stable, and khipus with colonial transcriptions.</p>
 <h2>Not tested, and why</h2>
 <ul>
 <li><strong>Hyland's Collata khipus (phonetic and logosyllabic claims).</strong> They are not in OKR, and no cord-level dataset is public.</li>
@@ -357,4 +600,5 @@ python3 src/cmi_intact.py     # damage control
 python3 src/cmi_pendants.py   # cord-level control
 python3 src/colour_direction.py
 python3 src/per_khipu.py      # pre-registered secondary analysis
+python3 src/prereg2.py       # v1.5: out-of-sample prediction, robustness, mechanism
 </code></pre></main></body></html>

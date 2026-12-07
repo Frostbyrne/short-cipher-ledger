@@ -1,0 +1,22 @@
+intact level-1 knotted pendants: 7898
+A: pairs 14826 from 153 held-out khipus; accuracy 0.5121 (95% CI 0.467-0.569), null mean 0.5002, p = 0.1874; Brier 0.2572 vs 0.25; reliability [{'pred_mean': 0.5080166497783886, 'observed': 0.38647830474268413, 'n': 2973}, {'pred_mean': 0.536229835480628, 'observed': 0.632357777047024, 'n': 3041}, {'pred_mean': 0.556678394716661, 'observed': 0.5709581824168587, 'n': 3037}, {'pred_mean': 0.5955595784661325, 'observed': 0.4629032258064516, 'n': 3100}, {'pred_mean': 0.6665593593854116, 'observed': 0.49966711051930757, 'n': 3004}]
+  B1 without 'Leymebamba' (19 khipus): excess 0.0482, p = 0.0005
+  B1 without 'unknown' (52 khipus): excess 0.0600, p = 0.0005
+  B1 without 'Ica' (21 khipus): excess 0.0515, p = 0.0005
+  B1 without 'Pachacamac' (17 khipus): excess 0.0565, p = 0.0005
+  B1 without 'Incahuasi' (51 khipus): excess 0.0575, p = 0.0005
+  B1 without 'Armatambo, Huaca San Pedro' (11 khipus): excess 0.0560, p = 0.0005
+  B2 coarse lightness classes: excess 0.0333, p = 0.0005
+B3 Holm: 13 of 13 colour tests survive
+C2: {'khipus': 59, 'white_larger': 37, 'p_sign_test': 0.06744461190078899}
+  C1 CB   dark grayish brown       n=  116 log10 value:-0.104* has units:-0.001 has tens:+0.013 has hundreds:-0.060* has thousands:-0.018
+  C1 NB   strong yellowish brown   n=  276 log10 value:-0.100* has units:+0.019 has tens:-0.020 has hundreds:-0.052* has thousands:-0.034*
+  C1 MB   moderate brown           n=  705 log10 value:-0.062* has units:+0.001 has tens:-0.017 has hundreds:-0.025* has thousands:-0.019*
+  C1 B    moderate yellowish brown n=  322 log10 value:-0.048* has units:+0.028* has tens:-0.024 has hundreds:-0.014 has thousands:+0.009
+  C1 YB   light yellowish brown    n=  167 log10 value:-0.028 has units:+0.011 has tens:-0.003 has hundreds:-0.012 has thousands:-0.027*
+  C1 DB   deep brown               n=  251 log10 value:-0.014 has units:+0.020 has tens:-0.068* has hundreds:+0.023 has thousands:-0.000
+  C1 AB   light brown              n= 1420 log10 value:-0.004 has units:-0.003 has tens:-0.003 has hundreds:+0.006 has thousands:-0.002
+  C1 GG   grayish green            n=  120 log10 value:+0.001 has units:-0.002 has tens:-0.071 has hundreds:+0.028 has thousands:-0.021
+  C1 LB   deep yellowish brown     n=  278 log10 value:+0.014 has units:-0.007 has tens:+0.024* has hundreds:+0.008 has thousands:-0.005
+  C1 KB   dark brown               n=  283 log10 value:+0.020 has units:-0.007 has tens:+0.007 has hundreds:+0.005 has thousands:+0.009
+  C1 W    white                    n= 2557 log10 value:+0.034* has units:+0.002 has tens:+0.009* has hundreds:+0.010* has thousands:+0.014*
