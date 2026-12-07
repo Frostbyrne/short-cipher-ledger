@@ -1,5 +1,7 @@
 # Short Cipher Ledger: what is actually ruled out for the Dorabella cipher, Z13 and Z32
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943394.svg)](https://doi.org/10.5281/zenodo.24943394)
+
 **An independent, power-calibrated audit of three famous short unsolved ciphers:** Edward Elgar's Dorabella note (1897, 87 glyphs) and the Zodiac Killer's Z13 (1970, 13 symbols) and Z32 (1970, 32 symbols).
 
 **No decipherment is claimed.** This project asks something narrower that can actually be settled: *which kinds of cipher can the existing text rule out, and how sure can we be?* In 2026 alone, more than a dozen public computational projects attacked these ciphers. Between them they report well over a thousand p-values, using different transcriptions, different null models and no correction across the field. This ledger re-runs the main tests with one codebase, one transcription concordance and one statistical design. Every exclusion carries its measured power.
@@ -192,6 +194,10 @@ python3 src/structure.py 2000             # structural replication
 python3 src/zodiac_fit.py                 # Z13/Z32 fit rates
 python3 src/unicity.py
 ```
+
+## Citation
+
+Please cite as: Frostbyrne (2026). *Short Cipher Ledger: a power-calibrated audit of what is ruled out for the Dorabella cipher, the Zodiac Z13 and Z32 ciphers, the Rohonc Codex, the Phaistos Disc, the Codex Seraphinianus and Inca khipus.* Zenodo. https://doi.org/10.5281/zenodo.24943394 (concept DOI; it always resolves to the latest version). See also [CITATION.cff](CITATION.cff).
 
 ## Credits
 

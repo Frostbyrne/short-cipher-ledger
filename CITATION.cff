@@ -4,7 +4,8 @@ title: "Short Cipher Ledger: a power-calibrated audit of what is ruled out for t
 authors:
   - name: "Frostbyrne"
 date-released: 2026-12-07
-version: 1.0.0
+version: 1.5.0
+doi: 10.5281/zenodo.24943394
 license: MIT
 repository-code: "https://github.com/Frostbyrne/short-cipher-ledger"
 url: "https://frostbyrne.github.io/short-cipher-ledger/"
