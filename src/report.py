@@ -60,7 +60,8 @@ def struct_table():
         cells = []
         for c, _ in cols:
             p = s['p'][c][k]['Hauer_2025']
-            cells.append(f"{s['mean'][c][k]:.1f} ({'**' if p < 0.01 else ''}{p:.3f}{'**' if p < 0.01 else ''})" if k != 'same_arc_flip' else f"{s['mean'][c][k]:.2f} ({p:.3f})")
+            ps = '<0.001' if p < 0.001 else f'{p:.3f}'
+            cells.append(f"{s['mean'][c][k]:.1f} ({'**' if p < 0.01 else ''}{ps}{'**' if p < 0.01 else ''})" if k != 'same_arc_flip' else f"{s['mean'][c][k]:.2f} ({ps})")
         out.append(f"| {l} | {o if k != 'same_arc_flip' else round(o, 2)} | " + ' | '.join(cells) + ' |')
     return '\n'.join(out)
 

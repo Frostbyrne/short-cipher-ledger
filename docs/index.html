@@ -5,11 +5,18 @@
 <p><a href="checker.html"><strong>Interactive claim checker</strong></a>: paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · <a href="https://github.com/Frostbyrne/short-cipher-ledger">Code and data</a> · <a href="#methods">Methods</a> · <a href="#limitations">Limitations</a></p>
 <h2>Headline results</h2>
 <ol>
-<li><strong>Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.</strong> Under each hypothesis the real cipher's best decrypt scores below <em>every one</em> of 200 planted texts that really are that hypothesis (p ≤ 0.005; power ≥ 0.98). This holds for all 7 published transcriptions and 5 reading orders. It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.</li>
+<li><strong>Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.</strong> Under each hypothesis the real cipher's best decrypt scores below every one, or all but one or two, of 200 planted texts that really are that hypothesis (p ≤ 0.015 in the worst of 10 readings and transcriptions; power ≥ 0.98). It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.</li>
 <li><strong>That exclusion collapses if Elgar misspelt freely.</strong> If 10% of letters are corrupted (Elgar's letters are full of puns, phonetic spelling and back-slang), the same test detects only 48% of genuine messages and the real cipher is <em>not</em> excluded (p = 0.25). At 20% corruption power is 7%. Claims that "substitution is ruled out" are true only for clean text.</li>
-<li><strong>Periodic "rotating" keys over the glyphs' orientation are excluded only for short periods.</strong> Excluded for periods 2–4; for period 5 and above the test has lost so much power that it cannot exclude anything. This answers an open item in the literature (only period 3 had been tested with adequate power). Nihilist-style keys that shift both coordinates of each glyph are reported in the table below.</li>
+<li><strong>Periodic keys are excluded only for short periods.</strong><ul>
+<li>A key that rotates each glyph's orientation with period 2 or 3 is excluded under every reading; period 3 also in French and German. Period 4 is excluded only for the reference reading.</li>
+<li>From period 5 the test loses power, and at periods 8–10 the solver no longer recovers even planted messages.</li>
+<li>A Nihilist-style key that shifts both coordinates of each glyph (orientation and arc count), the system Elgar broke in 1896, is excluded only at period 2.</li>
+<li>Longer keys are open. Before this, only period 3 had been tested with adequate power.</li>
+</ul>
+</li>
+<li><strong>The most natural mechanism for Elgar's half-turn habit is excluded.</strong> If each letter were carried by the <em>turn</em> between consecutive glyphs, the commonest letters would produce many half-turns. That hypothesis is excluded in English, German and Latin, both with the arc count and with the arc change carrying the second coordinate (p ≤ 0.015, power ≥ 0.99).</li>
 <li><strong>Homophonic substitution cannot be tested this way.</strong> With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.</li>
-<li><strong>The non-random "pen habits" are fewer than reported.</strong> The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) <strong>do</strong> survive conditioning on both, so there are two separable habits, not four or five.</li>
+<li><strong>The non-random "pen habits" are fewer than reported.</strong> The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) <strong>do</strong> survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.</li>
 <li><strong>Z13 and Z32 cannot be solved from their own text.</strong> Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.</li>
 </ol>
 <h2>Why another project?</h2>
@@ -23,7 +30,7 @@
 <li>a <strong>public claim checker</strong> so that the next proposed solution can be checked in a minute rather than argued about for a month.</li>
 </ul>
 <h2>Dorabella: which cipher classes are excluded</h2>
-<p>Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. <strong>Power</strong> is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. <strong>p (exclusion)</strong> is the share of genuine H-messages scoring <em>no better</em> than the real cipher's best run; small values mean the real cipher does not behave like H. 14 hypotheses so far:</p>
+<p>Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. <strong>Power</strong> is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. <strong>p (exclusion)</strong> is the share of genuine H-messages scoring <em>no better</em> than the real cipher's best run; small values mean the real cipher does not behave like H. 29 hypotheses so far:</p>
 <table>
 <thead>
 <tr>
@@ -37,12 +44,68 @@
 </thead>
 <tbody>
 <tr>
+<td>Homophonic substitution, letter carried by the turn between glyphs (+ arc count) — English</td>
+<td>0.00</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.16</td>
+<td>untestable (power too low)</td>
+</tr>
+<tr>
 <td>Homophonic substitution — English</td>
 <td>0.00</td>
 <td>1.000</td>
 <td>1.000</td>
 <td>0.40</td>
 <td>untestable (power too low)</td>
+</tr>
+<tr>
+<td>Simple substitution, letter carried by the turn between glyphs (+ arc count) — English</td>
+<td>0.99</td>
+<td>0.010</td>
+<td>0.015</td>
+<td>0.06</td>
+<td><strong>excluded</strong> (p &lt; 0.05, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution, letter carried by the turn between glyphs (+ arc count) — German</td>
+<td>1.00</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.50</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution, letter carried by the turn between glyphs (+ arc count) — Latin</td>
+<td>1.00</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.48</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution, letter carried by the turn and the arc change between glyphs — English</td>
+<td>0.99</td>
+<td>0.005</td>
+<td>0.010</td>
+<td>0.56</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution, letter carried by the turn and the arc change between glyphs — German</td>
+<td>1.00</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.44</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution, letter carried by the turn and the arc change between glyphs — Latin</td>
+<td>1.00</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.69</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
 </tr>
 <tr>
 <td>Simple substitution — English</td>
@@ -109,6 +172,38 @@
 <td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
 </tr>
 <tr>
+<td>Nihilist-style: substitution + periodic shift of orientation and arc count, period 2 — English</td>
+<td>0.99</td>
+<td>0.005</td>
+<td>0.015</td>
+<td>0.69</td>
+<td><strong>excluded</strong> (p &lt; 0.05, all variants)</td>
+</tr>
+<tr>
+<td>Nihilist-style: substitution + periodic shift of orientation and arc count, period 3 — English</td>
+<td>0.90</td>
+<td>0.055</td>
+<td>0.104</td>
+<td>0.58</td>
+<td>not excluded</td>
+</tr>
+<tr>
+<td>Nihilist-style: substitution + periodic shift of orientation and arc count, period 4 — English</td>
+<td>0.61</td>
+<td>0.254</td>
+<td>0.398</td>
+<td>0.53</td>
+<td>not excluded</td>
+</tr>
+<tr>
+<td>Nihilist-style: substitution + periodic shift of orientation and arc count, period 6 — English</td>
+<td>0.12</td>
+<td>0.682</td>
+<td>0.791</td>
+<td>0.41</td>
+<td>untestable (power too low)</td>
+</tr>
+<tr>
 <td>Simple substitution + rotating orientation key, period 2 — English</td>
 <td>0.99</td>
 <td>0.010</td>
@@ -123,6 +218,22 @@
 <td>0.025</td>
 <td>0.63</td>
 <td><strong>excluded</strong> (p &lt; 0.05, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution + rotating orientation key, period 3 — German</td>
+<td>1.00</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.56</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
+</tr>
+<tr>
+<td>Simple substitution + rotating orientation key, period 3 — French</td>
+<td>1.00</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.29</td>
+<td><strong>excluded</strong> (p &lt; 0.01, all variants)</td>
 </tr>
 <tr>
 <td>Simple substitution + rotating orientation key, period 4 — English</td>
@@ -148,6 +259,22 @@
 <td>0.55</td>
 <td>not excluded</td>
 </tr>
+<tr>
+<td>Simple substitution + rotating orientation key, period 8 — English</td>
+<td>0.43</td>
+<td>0.473</td>
+<td>0.493</td>
+<td>0.31</td>
+<td>untestable (power too low)</td>
+</tr>
+<tr>
+<td>Simple substitution + rotating orientation key, period 10 — English</td>
+<td>0.16</td>
+<td>0.433</td>
+<td>0.796</td>
+<td>0.49</td>
+<td>untestable (power too low)</td>
+</tr>
 </tbody>
 </table>
 <p>Notes. The p-value floor is 1/201 ≈ 0.005, set by the 200 planted texts. "Worst" takes the largest p over all 10 readings and transcriptions, so an exclusion marked "all variants" does not depend on any disputed glyph. The last numeric column is the detection test: is the real cipher better than doublet shuffles? It never is, which agrees with cjager13 (2026) and Cipher-Atelier (2026).</p>
@@ -169,64 +296,64 @@
 <tr>
 <td>same-axis neighbours (Cipher-Atelier)</td>
 <td>41</td>
-<td>25.6 (<strong>0.001</strong>)</td>
-<td>21.0 (<strong>0.000</strong>)</td>
-<td>25.8 (<strong>0.000</strong>)</td>
-<td>37.0 (0.110)</td>
+<td>25.6 (<strong>&lt;0.001</strong>)</td>
+<td>21.0 (<strong>&lt;0.001</strong>)</td>
+<td>25.8 (<strong>&lt;0.001</strong>)</td>
+<td>37.0 (0.105)</td>
 <td>41.0 (1.000)</td>
 </tr>
 <tr>
 <td>half-turn neighbours, same arc count (Hauer et al. 2021)</td>
 <td>13</td>
-<td>5.2 (<strong>0.000</strong>)</td>
+<td>5.2 (<strong>&lt;0.001</strong>)</td>
 <td>3.6 (<strong>0.002</strong>)</td>
 <td>5.9 (<strong>0.009</strong>)</td>
-<td>11.8 (0.391)</td>
-<td>8.7 (0.076)</td>
+<td>11.6 (0.355)</td>
+<td>8.7 (0.065)</td>
 </tr>
 <tr>
 <td>half-turn neighbours, any arc count</td>
 <td>27</td>
-<td>12.6 (<strong>0.000</strong>)</td>
-<td>10.9 (<strong>0.000</strong>)</td>
+<td>12.6 (<strong>&lt;0.001</strong>)</td>
+<td>10.9 (<strong>&lt;0.001</strong>)</td>
 <td>15.4 (<strong>0.003</strong>)</td>
 <td>27.0 (1.000)</td>
-<td>20.4 (0.020)</td>
+<td>20.2 (0.022)</td>
 </tr>
 <tr>
 <td>share of same-arc neighbour pairs that are half-turns (christophemarc)</td>
 <td>0.57</td>
-<td>0.22 (0.000)</td>
-<td>0.14 (0.000)</td>
-<td>0.21 (0.000)</td>
+<td>0.22 (&lt;0.001)</td>
+<td>0.14 (&lt;0.001)</td>
+<td>0.21 (&lt;0.001)</td>
 <td>0.45 (0.068)</td>
-<td>0.40 (0.042)</td>
+<td>0.40 (0.036)</td>
 </tr>
 <tr>
 <td>crossings between W={B,C,F,G} and V={A,D,E,H} (christophemarc posture blocks)</td>
 <td>18</td>
-<td>36.3 (<strong>0.000</strong>)</td>
-<td>43.2 (<strong>0.000</strong>)</td>
-<td>39.0 (<strong>0.000</strong>)</td>
-<td>30.1 (<strong>0.006</strong>)</td>
-<td>28.3 (<strong>0.004</strong>)</td>
+<td>36.3 (<strong>&lt;0.001</strong>)</td>
+<td>43.2 (<strong>&lt;0.001</strong>)</td>
+<td>39.0 (<strong>&lt;0.001</strong>)</td>
+<td>30.4 (<strong>0.002</strong>)</td>
+<td>28.2 (<strong>&lt;0.001</strong>)</td>
 </tr>
 <tr>
 <td>fewest crossings over all 35 four-four splits</td>
 <td>18</td>
-<td>32.3 (<strong>0.000</strong>)</td>
+<td>32.3 (<strong>&lt;0.001</strong>)</td>
 <td>32.6 (<strong>0.001</strong>)</td>
-<td>32.5 (<strong>0.001</strong>)</td>
-<td>28.4 (<strong>0.006</strong>)</td>
-<td>25.8 (<strong>0.004</strong>)</td>
+<td>32.5 (<strong>&lt;0.001</strong>)</td>
+<td>28.5 (<strong>0.002</strong>)</td>
+<td>25.7 (<strong>0.001</strong>)</td>
 </tr>
 </tbody>
 </table>
 <p>How to read it. Against plain shuffles and against enciphered English, with random keys or with the conventional notebook table, every statistic is extreme. This replicates Hauer et al. (2021), cjager13, christophemarc and Cipher-Atelier. The two right-hand columns are new: they ask whether a finding is still surprising <em>given</em> another one.</p>
 <ul>
 <li>Fix the number of half-turn neighbours, and same-axis neighbours (Cipher-Atelier) and the equal-arc refinement are no longer significant.</li>
-<li>Fix the number of same-axis neighbours, and some half-turn excess remains (p ≈ 0.02–0.08 before any multiplicity correction).</li>
-<li>The W/V "posture block" effect survives both conditionings.</li>
+<li>Fix the number of same-axis neighbours, and some half-turn excess remains (p = 0.02–0.07 before any multiplicity correction).</li>
+<li>The W/V "posture block" effect survives both conditionings (p = 0.002 and 0.001).</li>
 </ul>
 <p>The W split was chosen after looking at the data. The "fewest crossings over all 35 splits" row builds that choice into the statistic and survives too. <strong>Conclusion:</strong> the evidence supports two habits in the hand that wrote Dorabella, a tendency to turn the next glyph half round and a tendency to stay within one family of orientations. It does not support the four or five separate effects that have been reported.</p>
 <h2>Unicity distance</h2>
@@ -299,7 +426,7 @@
 </table>
 <p>Dorabella has 2 to 2.5 times the unicity distance for every class in the grid. So failing to find a solution is informative, provided the test has power, and the table above shows where it does not. Z13 and Z32 are below unicity even for the simplest models. No amount of computing can make either one yield a unique answer without outside information, such as a key, a crib fixed in advance, or a reused alphabet.</p>
 <h2>Z13 and Z32: how cheap is a fit?</h2>
-<p>The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 2 million windows:</p>
+<p>The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 1 million windows (for Z13 the strict-fit rate rests on 5 hits; winchxyz report about 1 in 2.1 million on a corpus of American fiction):</p>
 <table>
 <thead>
 <tr>
@@ -312,9 +439,9 @@
 <tbody>
 <tr>
 <td>Z13</td>
-<td>&lt; 5e-7</td>
-<td>7.7e-05</td>
-<td>2.3e-03</td>
+<td>5.0e-06</td>
+<td>7.8e-05</td>
+<td>2.4e-03</td>
 </tr>
 <tr>
 <td>Z32</td>

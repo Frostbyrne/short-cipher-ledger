@@ -108,7 +108,7 @@ document.getElementById('dgo').onclick = async () => {
   document.getElementById('prog').outerHTML = verdict + `<p class="small">Best search result on the real cipher: ${real.score.toFixed(3)} (<code>${real.pt}</code>). Shuffled copies: median ${nulls[N >> 1].toFixed(3)}, max ${nulls[N - 1].toFixed(3)}.</p>`;
 };
 // ---------- Zodiac UI ----------
-const ZRATE = {z13: {0: 4.8e-7, 1: 7.7e-5, 2: 2.3e-3, 3: 3.9e-2}, z32: {0: 2.8e-4, 1: 1.25e-2, 2: 1.9e-1, 3: 1}};
+const ZRATE = {z13: {0: 5.0e-6, 1: 7.8e-5, 2: 2.4e-3, 3: 3.9e-2}, z32: {0: 2.8e-4, 1: 1.24e-2, 2: 1.85e-1, 3: 1}}; // results/zodiac_fit.json, 1e6 held-out windows
 document.getElementById('zgo').onclick = () => {
   const c = document.getElementById('zc').value, ct = [...ZOD[c]], p = L2I(document.getElementById('zp').value), out = document.getElementById('zout');
   if (p.length !== ct.length){ out.innerHTML = `<p class="bad">${p.length} letters entered; ${c.toUpperCase()} has ${ct.length} symbols.</p>`; return; }

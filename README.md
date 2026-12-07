@@ -8,12 +8,17 @@
 
 ## Headline results
 
-1. **Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.** Under each hypothesis the real cipher's best decrypt scores below *every one* of 200 planted texts that really are that hypothesis (p ≤ 0.005; power ≥ 0.98). This holds for all 7 published transcriptions and 5 reading orders. It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.
+1. **Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.** Under each hypothesis the real cipher's best decrypt scores below every one, or all but one or two, of 200 planted texts that really are that hypothesis (p ≤ 0.015 in the worst of 10 readings and transcriptions; power ≥ 0.98). It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.
 2. **That exclusion collapses if Elgar misspelt freely.** If 10% of letters are corrupted (Elgar's letters are full of puns, phonetic spelling and back-slang), the same test detects only 48% of genuine messages and the real cipher is *not* excluded (p = 0.25). At 20% corruption power is 7%. Claims that "substitution is ruled out" are true only for clean text.
-3. **Periodic "rotating" keys over the glyphs' orientation are excluded only for short periods.** Excluded for periods 2–4; for period 5 and above the test has lost so much power that it cannot exclude anything. This answers an open item in the literature (only period 3 had been tested with adequate power). Nihilist-style keys that shift both coordinates of each glyph are reported in the table below.
-4. **Homophonic substitution cannot be tested this way.** With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.
-5. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both, so there are two separable habits, not four or five.
-6. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
+3. **Periodic keys are excluded only for short periods.**
+    - A key that rotates each glyph's orientation with period 2 or 3 is excluded under every reading; period 3 also in French and German. Period 4 is excluded only for the reference reading.
+    - From period 5 the test loses power, and at periods 8–10 the solver no longer recovers even planted messages.
+    - A Nihilist-style key that shifts both coordinates of each glyph (orientation and arc count), the system Elgar broke in 1896, is excluded only at period 2.
+    - Longer keys are open. Before this, only period 3 had been tested with adequate power.
+4. **The most natural mechanism for Elgar's half-turn habit is excluded.** If each letter were carried by the *turn* between consecutive glyphs, the commonest letters would produce many half-turns. That hypothesis is excluded in English, German and Latin, both with the arc count and with the arc change carrying the second coordinate (p ≤ 0.015, power ≥ 0.99).
+5. **Homophonic substitution cannot be tested this way.** With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.
+6. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
+7. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
 
 ## Why another project?
 
@@ -29,11 +34,18 @@ The contribution here is consolidation:
 
 ## Dorabella: which cipher classes are excluded
 
-Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. **Power** is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. **p (exclusion)** is the share of genuine H-messages scoring *no better* than the real cipher's best run; small values mean the real cipher does not behave like H. 14 hypotheses so far:
+Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. **Power** is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. **p (exclusion)** is the share of genuine H-messages scoring *no better* than the real cipher's best run; small values mean the real cipher does not behave like H. 29 hypotheses so far:
 
 | hypothesis (cipher class — plaintext language) | power | p (exclusion), reference reading | worst p over 10 readings/transcriptions | real vs doublet shuffles (p) | verdict |
 |---|---|---|---|---|---|
+| Homophonic substitution, letter carried by the turn between glyphs (+ arc count) — English | 0.00 | 1.000 | 1.000 | 0.16 | untestable (power too low) |
 | Homophonic substitution — English | 0.00 | 1.000 | 1.000 | 0.40 | untestable (power too low) |
+| Simple substitution, letter carried by the turn between glyphs (+ arc count) — English | 0.99 | 0.010 | 0.015 | 0.06 | **excluded** (p < 0.05, all variants) |
+| Simple substitution, letter carried by the turn between glyphs (+ arc count) — German | 1.00 | 0.005 | 0.005 | 0.50 | **excluded** (p < 0.01, all variants) |
+| Simple substitution, letter carried by the turn between glyphs (+ arc count) — Latin | 1.00 | 0.005 | 0.005 | 0.48 | **excluded** (p < 0.01, all variants) |
+| Simple substitution, letter carried by the turn and the arc change between glyphs — English | 0.99 | 0.005 | 0.010 | 0.56 | **excluded** (p < 0.01, all variants) |
+| Simple substitution, letter carried by the turn and the arc change between glyphs — German | 1.00 | 0.005 | 0.005 | 0.44 | **excluded** (p < 0.01, all variants) |
+| Simple substitution, letter carried by the turn and the arc change between glyphs — Latin | 1.00 | 0.005 | 0.005 | 0.69 | **excluded** (p < 0.01, all variants) |
 | Simple substitution — English | 0.98 | 0.005 | 0.015 | 0.61 | **excluded** (p < 0.05, all variants) |
 | Simple substitution — English, 10% of letters misspelt | 0.48 | 0.249 | 0.448 | 0.61 | untestable (power too low) |
 | Simple substitution — English, 20% of letters misspelt | 0.07 | 0.682 | 0.910 | 0.61 | untestable (power too low) |
@@ -42,11 +54,19 @@ Each row is one hypothesis H (a cipher class plus a plaintext language). For eac
 | Simple substitution — French | 1.00 | 0.005 | 0.005 | 0.29 | **excluded** (p < 0.01, all variants) |
 | Simple substitution — Italian | 1.00 | 0.005 | 0.005 | 0.12 | **excluded** (p < 0.01, all variants) |
 | Simple substitution — Latin | 0.99 | 0.005 | 0.010 | 0.53 | **excluded** (p < 0.01, all variants) |
+| Nihilist-style: substitution + periodic shift of orientation and arc count, period 2 — English | 0.99 | 0.005 | 0.015 | 0.69 | **excluded** (p < 0.05, all variants) |
+| Nihilist-style: substitution + periodic shift of orientation and arc count, period 3 — English | 0.90 | 0.055 | 0.104 | 0.58 | not excluded |
+| Nihilist-style: substitution + periodic shift of orientation and arc count, period 4 — English | 0.61 | 0.254 | 0.398 | 0.53 | not excluded |
+| Nihilist-style: substitution + periodic shift of orientation and arc count, period 6 — English | 0.12 | 0.682 | 0.791 | 0.41 | untestable (power too low) |
 | Simple substitution + rotating orientation key, period 2 — English | 0.99 | 0.010 | 0.015 | 0.71 | **excluded** (p < 0.05, all variants) |
 | Simple substitution + rotating orientation key, period 3 — English | 0.97 | 0.020 | 0.025 | 0.63 | **excluded** (p < 0.05, all variants) |
+| Simple substitution + rotating orientation key, period 3 — German | 1.00 | 0.005 | 0.005 | 0.56 | **excluded** (p < 0.01, all variants) |
+| Simple substitution + rotating orientation key, period 3 — French | 1.00 | 0.005 | 0.005 | 0.29 | **excluded** (p < 0.01, all variants) |
 | Simple substitution + rotating orientation key, period 4 — English | 0.92 | 0.045 | 0.090 | 0.59 | excluded for the reference reading only |
 | Simple substitution + rotating orientation key, period 5 — English | 0.82 | 0.080 | 0.154 | 0.73 | not excluded |
 | Simple substitution + rotating orientation key, period 6 — English | 0.72 | 0.194 | 0.274 | 0.55 | not excluded |
+| Simple substitution + rotating orientation key, period 8 — English | 0.43 | 0.473 | 0.493 | 0.31 | untestable (power too low) |
+| Simple substitution + rotating orientation key, period 10 — English | 0.16 | 0.433 | 0.796 | 0.49 | untestable (power too low) |
 
 Notes. The p-value floor is 1/201 ≈ 0.005, set by the 200 planted texts. "Worst" takes the largest p over all 10 readings and transcriptions, so an exclusion marked "all variants" does not depend on any disputed glyph. The last numeric column is the detection test: is the real cipher better than doublet shuffles? It never is, which agrees with cjager13 (2026) and Cipher-Atelier (2026).
 
@@ -56,18 +76,18 @@ Observed counts on the Hauer et al. consensus transcription (86 neighbour pairs)
 
 | statistic | observed | plain shuffles: mean (p) | English, random key: mean (p) | English, notebook table: mean (p) | shuffles with the half-turn count fixed: mean (p) | shuffles with the same-axis count fixed: mean (p) |
 |---|---|---|---|---|---|---|
-| same-axis neighbours (Cipher-Atelier) | 41 | 25.6 (**0.001**) | 21.0 (**0.000**) | 25.8 (**0.000**) | 37.0 (0.110) | 41.0 (1.000) |
-| half-turn neighbours, same arc count (Hauer et al. 2021) | 13 | 5.2 (**0.000**) | 3.6 (**0.002**) | 5.9 (**0.009**) | 11.8 (0.391) | 8.7 (0.076) |
-| half-turn neighbours, any arc count | 27 | 12.6 (**0.000**) | 10.9 (**0.000**) | 15.4 (**0.003**) | 27.0 (1.000) | 20.4 (0.020) |
-| share of same-arc neighbour pairs that are half-turns (christophemarc) | 0.57 | 0.22 (0.000) | 0.14 (0.000) | 0.21 (0.000) | 0.45 (0.068) | 0.40 (0.042) |
-| crossings between W={B,C,F,G} and V={A,D,E,H} (christophemarc posture blocks) | 18 | 36.3 (**0.000**) | 43.2 (**0.000**) | 39.0 (**0.000**) | 30.1 (**0.006**) | 28.3 (**0.004**) |
-| fewest crossings over all 35 four-four splits | 18 | 32.3 (**0.000**) | 32.6 (**0.001**) | 32.5 (**0.001**) | 28.4 (**0.006**) | 25.8 (**0.004**) |
+| same-axis neighbours (Cipher-Atelier) | 41 | 25.6 (**<0.001**) | 21.0 (**<0.001**) | 25.8 (**<0.001**) | 37.0 (0.105) | 41.0 (1.000) |
+| half-turn neighbours, same arc count (Hauer et al. 2021) | 13 | 5.2 (**<0.001**) | 3.6 (**0.002**) | 5.9 (**0.009**) | 11.6 (0.355) | 8.7 (0.065) |
+| half-turn neighbours, any arc count | 27 | 12.6 (**<0.001**) | 10.9 (**<0.001**) | 15.4 (**0.003**) | 27.0 (1.000) | 20.2 (0.022) |
+| share of same-arc neighbour pairs that are half-turns (christophemarc) | 0.57 | 0.22 (<0.001) | 0.14 (<0.001) | 0.21 (<0.001) | 0.45 (0.068) | 0.40 (0.036) |
+| crossings between W={B,C,F,G} and V={A,D,E,H} (christophemarc posture blocks) | 18 | 36.3 (**<0.001**) | 43.2 (**<0.001**) | 39.0 (**<0.001**) | 30.4 (**0.002**) | 28.2 (**<0.001**) |
+| fewest crossings over all 35 four-four splits | 18 | 32.3 (**<0.001**) | 32.6 (**0.001**) | 32.5 (**<0.001**) | 28.5 (**0.002**) | 25.7 (**0.001**) |
 
 How to read it. Against plain shuffles and against enciphered English, with random keys or with the conventional notebook table, every statistic is extreme. This replicates Hauer et al. (2021), cjager13, christophemarc and Cipher-Atelier. The two right-hand columns are new: they ask whether a finding is still surprising *given* another one.
 
 - Fix the number of half-turn neighbours, and same-axis neighbours (Cipher-Atelier) and the equal-arc refinement are no longer significant.
-- Fix the number of same-axis neighbours, and some half-turn excess remains (p ≈ 0.02–0.08 before any multiplicity correction).
-- The W/V "posture block" effect survives both conditionings.
+- Fix the number of same-axis neighbours, and some half-turn excess remains (p = 0.02–0.07 before any multiplicity correction).
+- The W/V "posture block" effect survives both conditionings (p = 0.002 and 0.001).
 
 The W split was chosen after looking at the data. The "fewest crossings over all 35 splits" row builds that choice into the statistic and survives too. **Conclusion:** the evidence supports two habits in the hand that wrote Dorabella, a tendency to turn the next glyph half round and a tendency to stay within one family of orientations. It does not support the four or five separate effects that have been reported.
 
@@ -91,11 +111,11 @@ Dorabella has 2 to 2.5 times the unicity distance for every class in the grid. S
 
 ## Z13 and Z32: how cheap is a fit?
 
-The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 2 million windows:
+The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 1 million windows (for Z13 the strict-fit rate rests on 5 hits; winchxyz report about 1 in 2.1 million on a corpus of American fiction):
 
 | cipher | strict fit (0 slips) | ≤ 1 slip | ≤ 2 slips |
 |---|---|---|---|
-| Z13 | < 5e-7 | 7.7e-05 | 2.3e-03 |
+| Z13 | 5.0e-06 | 7.8e-05 | 2.4e-03 |
 | Z32 | 2.8e-04 | 1.2e-02 | 1.9e-01 |
 
 The definitive negative work on these two ciphers is [winchxyz/zodiac-z13-z32](https://github.com/winchxyz/zodiac-z13-z32) (October 2026), whose numbers these reproduce. That project audited 43 published proposals. Our [Zodiac ledger](research/zodiac_claims.md) lists the proposals published since, or missed. Each one either gives no full plaintext, is a strict fit (which about 1 in 3,600 English windows also is), or needs slips or re-orderings that make fits cheaper still:

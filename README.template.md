@@ -8,12 +8,17 @@
 
 ## Headline results
 
-1. **Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.** Under each hypothesis the real cipher's best decrypt scores below *every one* of 200 planted texts that really are that hypothesis (p ≤ 0.005; power ≥ 0.98). This holds for all 7 published transcriptions and 5 reading orders. It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.
+1. **Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.** Under each hypothesis the real cipher's best decrypt scores below every one, or all but one or two, of 200 planted texts that really are that hypothesis (p ≤ 0.015 in the worst of 10 readings and transcriptions; power ≥ 0.98). It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.
 2. **That exclusion collapses if Elgar misspelt freely.** If 10% of letters are corrupted (Elgar's letters are full of puns, phonetic spelling and back-slang), the same test detects only 48% of genuine messages and the real cipher is *not* excluded (p = 0.25). At 20% corruption power is 7%. Claims that "substitution is ruled out" are true only for clean text.
-3. **Periodic "rotating" keys over the glyphs' orientation are excluded only for short periods.** Excluded for periods 2–4; for period 5 and above the test has lost so much power that it cannot exclude anything. This answers an open item in the literature (only period 3 had been tested with adequate power). Nihilist-style keys that shift both coordinates of each glyph are reported in the table below.
-4. **Homophonic substitution cannot be tested this way.** With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.
-5. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both, so there are two separable habits, not four or five.
-6. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
+3. **Periodic keys are excluded only for short periods.**
+    - A key that rotates each glyph's orientation with period 2 or 3 is excluded under every reading; period 3 also in French and German. Period 4 is excluded only for the reference reading.
+    - From period 5 the test loses power, and at periods 8–10 the solver no longer recovers even planted messages.
+    - A Nihilist-style key that shifts both coordinates of each glyph (orientation and arc count), the system Elgar broke in 1896, is excluded only at period 2.
+    - Longer keys are open. Before this, only period 3 had been tested with adequate power.
+4. **The most natural mechanism for Elgar's half-turn habit is excluded.** If each letter were carried by the *turn* between consecutive glyphs, the commonest letters would produce many half-turns. That hypothesis is excluded in English, German and Latin, both with the arc count and with the arc change carrying the second coordinate (p ≤ 0.015, power ≥ 0.99).
+5. **Homophonic substitution cannot be tested this way.** With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.
+6. **The non-random "pen habits" are fewer than reported.** The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) **do** survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
+7. **Z13 and Z32 cannot be solved from their own text.** Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.
 
 ## Why another project?
 
@@ -44,8 +49,8 @@ Observed counts on the Hauer et al. consensus transcription (86 neighbour pairs)
 How to read it. Against plain shuffles and against enciphered English, with random keys or with the conventional notebook table, every statistic is extreme. This replicates Hauer et al. (2021), cjager13, christophemarc and Cipher-Atelier. The two right-hand columns are new: they ask whether a finding is still surprising *given* another one.
 
 - Fix the number of half-turn neighbours, and same-axis neighbours (Cipher-Atelier) and the equal-arc refinement are no longer significant.
-- Fix the number of same-axis neighbours, and some half-turn excess remains (p ≈ 0.02–0.08 before any multiplicity correction).
-- The W/V "posture block" effect survives both conditionings.
+- Fix the number of same-axis neighbours, and some half-turn excess remains (p = 0.02–0.07 before any multiplicity correction).
+- The W/V "posture block" effect survives both conditionings (p = 0.002 and 0.001).
 
 The W split was chosen after looking at the data. The "fewest crossings over all 35 splits" row builds that choice into the statistic and survives too. **Conclusion:** the evidence supports two habits in the hand that wrote Dorabella, a tendency to turn the next glyph half round and a tendency to stay within one family of orientations. It does not support the four or five separate effects that have been reported.
 
@@ -59,7 +64,7 @@ Dorabella has 2 to 2.5 times the unicity distance for every class in the grid. S
 
 ## Z13 and Z32: how cheap is a fit?
 
-The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 2 million windows:
+The rate at which random 13- and 32-letter windows of held-out English fit each cipher's repeat pattern (equal symbols must carry equal letters; homophonic substitution), from 1 million windows (for Z13 the strict-fit rate rests on 5 hits; winchxyz report about 1 in 2.1 million on a corpus of American fiction):
 
 {{ZFIT_TABLE}}
 
