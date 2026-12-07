@@ -1,4 +1,4 @@
-"""Render README.md and site/index.html from README.template.md + result files."""
+"""Render README.md and docs/index.html from README.template.md + result files."""
 import json, glob, os, re, markdown
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
@@ -89,8 +89,10 @@ gt, n = grid_table()
 t = t.replace('{{GRID_TABLE}}', gt).replace('{{N_HYP}}', str(n)).replace('{{STRUCT_TABLE}}', struct_table())
 t = t.replace('{{UNICITY_TABLE}}', unicity_table()).replace('{{ZFIT_TABLE}}', zfit_table())
 open(f'{R}/README.md', 'w').write(t)
-body = markdown.markdown(re.sub(r'\]\(site/', '](', t), extensions=['tables', 'fenced_code'])
+h = re.sub(r'\]\(docs/', '](', t)
+h = re.sub(r'\]\((?!http|#|checker)([^)]+)\)', lambda m: '](https://github.com/Frostbyrne/short-cipher-ledger/blob/master/' + m.group(1) + ')', h)
+body = markdown.markdown(h, extensions=['tables', 'fenced_code'])
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Short Cipher Ledger: Dorabella, Z13, Z32</title><link rel="stylesheet" href="style.css"></head><body><main>{body}</main></body></html>'''
-open(f'{R}/site/index.html', 'w').write(html)
+open(f'{R}/docs/index.html', 'w').write(html)
 print('rendered', n, 'hypotheses')

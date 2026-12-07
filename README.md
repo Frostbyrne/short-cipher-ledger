@@ -4,7 +4,7 @@
 
 **No decipherment is claimed.** This project asks something narrower that can actually be settled: *which kinds of cipher can the existing text rule out, and how sure can we be?* In 2026 alone, more than a dozen public computational projects attacked these ciphers. Between them they report well over a thousand p-values, using different transcriptions, different null models and no correction across the field. This ledger re-runs the main tests with one codebase, one transcription concordance and one statistical design. Every exclusion carries its measured power.
 
-[**Interactive claim checker**](site/checker.html): paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · [Code and data](https://github.com/Frostbyrne/short-cipher-ledger) · [Methods](#methods) · [Limitations](#limitations)
+[**Interactive claim checker**](docs/checker.html): paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · [Code and data](https://github.com/Frostbyrne/short-cipher-ledger) · [Methods](#methods) · [Limitations](#limitations)
 
 ## Headline results
 
