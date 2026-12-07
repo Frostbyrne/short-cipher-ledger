@@ -10,6 +10,7 @@ Policy: only verified results; one item per finding; no hype. Everything filed i
 | 2026-12-07 | cjager13/Dorabella-cipher-tests | Replication + extensions: turn-encoding excluded, periodic keys beyond period 3, misspelling power boundary | https://github.com/cjager13/Dorabella-cipher-tests/issues/1 | open |
 | 2026-12-07 | lessthanzero/awesome-historical-ciphers | PR adding the ledger to Statistical & Linguistic Analysis | https://github.com/lessthanzero/awesome-historical-ciphers/pull/1 | open |
 | 2026-12-07 | shandrokha/phaistos-disc | Permutation test of Owens' key with power curve; unknown-key power at n=241 | https://github.com/shandrokha/phaistos-disc/issues/1 | open |
+| 2026-12-07 | jackson-wxyz/codex-seraphinianus-analysis | Pre-registered structured-control comparison (Markov fits; self-citation falsified) | https://github.com/jackson-wxyz/codex-seraphinianus-analysis/issues/1 | open |
 | 2026-12-07 | GitHub | v1.0 release, topics, CITATION.cff, Pages write-up | https://github.com/Frostbyrne/short-cipher-ledger/releases/tag/v1.0 | done |
 
 ## Drafts needing the user's own account (not filed by the agent)
