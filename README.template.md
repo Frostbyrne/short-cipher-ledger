@@ -4,12 +4,17 @@
 
 **No decipherment is claimed.** This project asks something narrower that can actually be settled: *which kinds of cipher can the existing text rule out, and how sure can we be?* In 2026 alone, more than a dozen public computational projects attacked these ciphers. Between them they report well over a thousand p-values, using different transcriptions, different null models and no correction across the field. This ledger re-runs the main tests with one codebase, one transcription concordance and one statistical design. Every exclusion carries its measured power.
 
-[**Interactive claim checker**](docs/checker.html): paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · [Code and data](https://github.com/Frostbyrne/short-cipher-ledger) · [Methods](#methods) · [Limitations](#limitations)
+[**Interactive claim checker**](https://frostbyrne.github.io/short-cipher-ledger/checker.html): paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · [Write-up on the web](https://frostbyrne.github.io/short-cipher-ledger/) · [Code and data](https://github.com/Frostbyrne/short-cipher-ledger) · [Methods](#methods) · [Limitations](#limitations)
 
 ## Headline results
 
 1. **Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.** Under each hypothesis the real cipher's best decrypt scores below every one, or all but one or two, of 200 planted texts that really are that hypothesis (p ≤ 0.015 in the worst of 10 readings and transcriptions; power ≥ 0.98). It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.
-2. **That exclusion collapses if Elgar misspelt freely.** If 10% of letters are corrupted (Elgar's letters are full of puns, phonetic spelling and back-slang), the same test detects only 48% of genuine messages and the real cipher is *not* excluded (p = 0.25). At 20% corruption power is 7%. Claims that "substitution is ruled out" are true only for clean text.
+2. **That exclusion does not survive more than about 5% misspelling.** Elgar's letters are full of puns, phonetic spelling and back-slang, so we planted English with a share of letters corrupted at random and re-ran the test:
+    - **5% corrupted:** power 0.83 and the real cipher is not excluded (p = 0.07). A noise-aware solver, which scores against English with the same corruption, raises power to 0.93 and excludes it for the reference reading only (p = 0.03; 0.055 in the worst reading).
+    - **10% corrupted:** power 0.48, or 0.76 with the noise-aware solver; the cipher is not excluded either way (p = 0.25 and 0.075). Tripling the search effort barely helps (power 0.55), so the limit is information, not search.
+    - **15% and 20% corrupted:** power falls to 0.34 and 0.07.
+
+    The widely repeated "simple substitution is ruled out" is true for clean text. **Simple substitution of misspelt English is still open.**
 3. **Periodic keys are excluded only for short periods.**
     - A key that rotates each glyph's orientation with period 2 or 3 is excluded under every reading; period 3 also in French and German. Period 4 is excluded only for the reference reading.
     - From period 5 the test loses power, and at periods 8–10 the solver no longer recovers even planted messages.

@@ -2,22 +2,28 @@
 <title>Short Cipher Ledger: Dorabella, Z13, Z32</title><link rel="stylesheet" href="style.css"></head><body><main><h1>Short Cipher Ledger: what is actually ruled out for the Dorabella cipher, Z13 and Z32</h1>
 <p><strong>An independent, power-calibrated audit of three famous short unsolved ciphers:</strong> Edward Elgar's Dorabella note (1897, 87 glyphs) and the Zodiac Killer's Z13 (1970, 13 symbols) and Z32 (1970, 32 symbols).</p>
 <p><strong>No decipherment is claimed.</strong> This project asks something narrower that can actually be settled: <em>which kinds of cipher can the existing text rule out, and how sure can we be?</em> In 2026 alone, more than a dozen public computational projects attacked these ciphers. Between them they report well over a thousand p-values, using different transcriptions, different null models and no correction across the field. This ledger re-runs the main tests with one codebase, one transcription concordance and one statistical design. Every exclusion carries its measured power.</p>
-<p><a href="checker.html"><strong>Interactive claim checker</strong></a>: paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · <a href="https://github.com/Frostbyrne/short-cipher-ledger">Code and data</a> · <a href="#methods">Methods</a> · <a href="#limitations">Limitations</a></p>
+<p><a href="https://frostbyrne.github.io/short-cipher-ledger/checker.html"><strong>Interactive claim checker</strong></a>: paste a proposed decipherment and see whether it beats what the same search finds in meaningless shuffled text. · <a href="https://frostbyrne.github.io/short-cipher-ledger/">Write-up on the web</a> · <a href="https://github.com/Frostbyrne/short-cipher-ledger">Code and data</a> · <a href="#methods">Methods</a> · <a href="#limitations">Limitations</a></p>
 <h2>Headline results</h2>
 <ol>
 <li><strong>Dorabella is not a clean simple substitution of English, French, German, Italian, Spanish or Latin.</strong> Under each hypothesis the real cipher's best decrypt scores below every one, or all but one or two, of 200 planted texts that really are that hypothesis (p ≤ 0.015 in the worst of 10 readings and transcriptions; power ≥ 0.98). It confirms Hauer et al. (2021), Wase (2023) and several 2026 projects, now with explicit power.</li>
-<li><strong>That exclusion collapses if Elgar misspelt freely.</strong> If 10% of letters are corrupted (Elgar's letters are full of puns, phonetic spelling and back-slang), the same test detects only 48% of genuine messages and the real cipher is <em>not</em> excluded (p = 0.25). At 20% corruption power is 7%. Claims that "substitution is ruled out" are true only for clean text.</li>
-<li><strong>Periodic keys are excluded only for short periods.</strong><ul>
-<li>A key that rotates each glyph's orientation with period 2 or 3 is excluded under every reading; period 3 also in French and German. Period 4 is excluded only for the reference reading.</li>
-<li>From period 5 the test loses power, and at periods 8–10 the solver no longer recovers even planted messages.</li>
-<li>A Nihilist-style key that shifts both coordinates of each glyph (orientation and arc count), the system Elgar broke in 1896, is excluded only at period 2.</li>
-<li>Longer keys are open. Before this, only period 3 had been tested with adequate power.</li>
+<li>
+<p><strong>That exclusion does not survive more than about 5% misspelling.</strong> Elgar's letters are full of puns, phonetic spelling and back-slang, so we planted English with a share of letters corrupted at random and re-ran the test:</p>
+<ul>
+<li><strong>5% corrupted:</strong> power 0.83 and the real cipher is not excluded (p = 0.07). A noise-aware solver, which scores against English with the same corruption, raises power to 0.93 and excludes it for the reference reading only (p = 0.03; 0.055 in the worst reading).</li>
+<li><strong>10% corrupted:</strong> power 0.48, or 0.76 with the noise-aware solver; the cipher is not excluded either way (p = 0.25 and 0.075). Tripling the search effort barely helps (power 0.55), so the limit is information, not search.</li>
+<li><strong>15% and 20% corrupted:</strong> power falls to 0.34 and 0.07.</li>
 </ul>
+<p>The widely repeated "simple substitution is ruled out" is true for clean text. <strong>Simple substitution of misspelt English is still open.</strong>
+3. <strong>Periodic keys are excluded only for short periods.</strong>
+- A key that rotates each glyph's orientation with period 2 or 3 is excluded under every reading; period 3 also in French and German. Period 4 is excluded only for the reference reading.
+- From period 5 the test loses power, and at periods 8–10 the solver no longer recovers even planted messages.
+- A Nihilist-style key that shifts both coordinates of each glyph (orientation and arc count), the system Elgar broke in 1896, is excluded only at period 2.
+- Longer keys are open. Before this, only period 3 had been tested with adequate power.
+4. <strong>The most natural mechanism for Elgar's half-turn habit is excluded.</strong> If each letter were carried by the <em>turn</em> between consecutive glyphs, the commonest letters would produce many half-turns. That hypothesis is excluded in English, German and Latin, both with the arc count and with the arc change carrying the second coordinate (p ≤ 0.015, power ≥ 0.99).
+5. <strong>Homophonic substitution cannot be tested this way.</strong> With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.
+6. <strong>The non-random "pen habits" are fewer than reported.</strong> The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) <strong>do</strong> survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.
+7. <strong>Z13 and Z32 cannot be solved from their own text.</strong> Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.</p>
 </li>
-<li><strong>The most natural mechanism for Elgar's half-turn habit is excluded.</strong> If each letter were carried by the <em>turn</em> between consecutive glyphs, the commonest letters would produce many half-turns. That hypothesis is excluded in English, German and Latin, both with the arc count and with the arc change carrying the second coordinate (p ≤ 0.015, power ≥ 0.99).</li>
-<li><strong>Homophonic substitution cannot be tested this way.</strong> With 20 distinct glyphs, an n-gram solver fits meaningless shuffles as well as real messages (power ≈ 0). Unicity arithmetic says 87 glyphs is in principle enough. Current solvers cannot use that margin, so no "homophonic is ruled out" claim should be accepted.</li>
-<li><strong>The non-random "pen habits" are fewer than reported.</strong> The most-replicated structural finding, neighbouring glyphs turned by half a revolution, is real and survives every null we tried. Cipher-Atelier's "axis preservation" is not an independent second habit: once the half-turn count is fixed, it is unremarkable. Restricting half-turns to equal arc counts (the form in Hauer et al. 2021) adds nothing either. christophemarc's "posture blocks" (horizontal versus vertical glyph families) <strong>do</strong> survive conditioning on both (p = 0.002 and 0.001), so there are two separable habits, not four or five.</li>
-<li><strong>Z13 and Z32 cannot be solved from their own text.</strong> Both are shorter than their unicity distance under any homophonic model (Z13: 13 symbols vs ≈16; Z32: 32 vs ≈59). About 1 in 3,600 random 32-letter stretches of English fits Z32's repeat pattern exactly. Every candidate published since the October 2026 audit by winchxyz is either a strict fit (cheap) or not a fit at all.</li>
 </ol>
 <h2>Why another project?</h2>
 <p>Recent work on these ciphers is not short of effort; it is short of comparability. The <a href="https://github.com/Frostbyrne/short-cipher-ledger/blob/master/research/dorabella_claims.md">claims ledger</a> extracted from 11 public Dorabella projects lists 370 quantitative claims (222 exclusions, 65 positive structural findings, 8 candidate solutions). They come from roughly 300–500 test families, and no project corrects across its whole programme, let alone across the field. At that volume a handful of p &lt; 0.001 "passes" are expected by chance alone. The <a href="https://github.com/Frostbyrne/short-cipher-ledger/blob/master/research/zodiac_claims.md">Zodiac ledger</a> does the same for 99 claims about Z13 and Z32 and lists the ones no previous audit had examined.</p>
@@ -30,7 +36,7 @@
 <li>a <strong>public claim checker</strong> so that the next proposed solution can be checked in a minute rather than argued about for a month.</li>
 </ul>
 <h2>Dorabella: which cipher classes are excluded</h2>
-<p>Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. <strong>Power</strong> is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. <strong>p (exclusion)</strong> is the share of genuine H-messages scoring <em>no better</em> than the real cipher's best run; small values mean the real cipher does not behave like H. 29 hypotheses so far:</p>
+<p>Each row is one hypothesis H (a cipher class plus a plaintext language). For each H, 200 held-out passages of 87 letters were enciphered under H with random keys, and the same simulated-annealing search was run on these, on the real Dorabella (10 readings: 5 reading orders × the reference transcription, plus 6 alternative transcriptions), and on 200 plain and 200 doublet-preserving shuffles. <strong>Power</strong> is the share of genuine H-messages whose best score beats the 99th percentile of the doublet-shuffle null. <strong>p (exclusion)</strong> is the share of genuine H-messages scoring <em>no better</em> than the real cipher's best run; small values mean the real cipher does not behave like H. 34 hypotheses so far:</p>
 <table>
 <thead>
 <tr>
@@ -116,11 +122,51 @@
 <td><strong>excluded</strong> (p &lt; 0.05, all variants)</td>
 </tr>
 <tr>
+<td>Simple substitution — English, 5% of letters misspelt</td>
+<td>0.83</td>
+<td>0.070</td>
+<td>0.164</td>
+<td>0.61</td>
+<td>not excluded</td>
+</tr>
+<tr>
+<td>Simple substitution — English, 5% of letters misspelt (noise-aware solver)</td>
+<td>0.93</td>
+<td>0.030</td>
+<td>0.055</td>
+<td>0.90</td>
+<td>excluded for the reference reading only</td>
+</tr>
+<tr>
 <td>Simple substitution — English, 10% of letters misspelt</td>
 <td>0.48</td>
 <td>0.249</td>
 <td>0.448</td>
 <td>0.61</td>
+<td>untestable (power too low)</td>
+</tr>
+<tr>
+<td>Simple substitution — English, 10% of letters misspelt (3x search effort)</td>
+<td>0.55</td>
+<td>0.149</td>
+<td>0.378</td>
+<td>0.74</td>
+<td>not excluded</td>
+</tr>
+<tr>
+<td>Simple substitution — English, 10% of letters misspelt (noise-aware solver)</td>
+<td>0.76</td>
+<td>0.075</td>
+<td>0.204</td>
+<td>0.96</td>
+<td>not excluded</td>
+</tr>
+<tr>
+<td>Simple substitution — English, 15% of letters misspelt (noise-aware solver)</td>
+<td>0.34</td>
+<td>0.194</td>
+<td>0.358</td>
+<td>0.93</td>
 <td>untestable (power too low)</td>
 </tr>
 <tr>
