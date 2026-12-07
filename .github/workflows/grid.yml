@@ -1,0 +1,42 @@
+name: grid
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'JSON list of job specs, e.g. [{"name":"mono-en","args":"--cls mono --lang en"}]'
+        required: true
+      tag:
+        description: 'result tag'
+        required: true
+      lm:
+        description: 'LM release tag'
+        default: 'lm-v1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(inputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch language models
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download ${{ inputs.lm }} -p 'lm-*.tar.xz' -D /tmp
+          mkdir -p data/lm && tar xJf /tmp/lm-*.tar.xz -C data/lm
+      - name: build
+        run: gcc -O3 -march=native -o src/sa src/sa.c -lm
+      - name: run 4 shards
+        run: |
+          mkdir -p out
+          for s in 1 2 3 4; do
+            python3 src/exp.py ${{ matrix.job.args }} --seed $s --out out/${{ matrix.job.name }}.s$s.json &
+          done
+          wait
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.tag }}-${{ matrix.job.name }}
+          path: out/

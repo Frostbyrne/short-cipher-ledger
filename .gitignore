@@ -1,0 +1,7 @@
+data/corpus/
+data/lm/*.bin
+data/lm/*.txt
+data/raw/
+src/sa
+__pycache__/
+results/raw/
