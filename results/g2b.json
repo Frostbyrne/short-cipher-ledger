@@ -1,0 +1,1592 @@
+[
+ {
+  "job": "homo-diff-en",
+  "args": {
+   "cls": "homo",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 200000,
+   "pre": "diff",
+   "seed": 4,
+   "out": "out/homo-diff-en.s4.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.0,
+  "acc_med": 0.3023255813953488,
+  "planted_med": -0.893305,
+  "null_d_med": -0.8977200000000001,
+  "null_p_med": -0.95484,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -0.29065,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.13930348258706468,
+    "p_det_doublet": 0.4527363184079602,
+    "p_exc": 1.0
+   },
+   "Hauer_2025|boustro": {
+    "median": -0.9329400000000001,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.31343283582089554,
+    "p_det_doublet": 0.5472636815920398,
+    "p_exc": 1.0
+   },
+   "Hauer_2025|id": {
+    "median": -0.14389,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.03980099502487562,
+    "p_det_doublet": 0.16417910447761194,
+    "p_exc": 1.0
+   },
+   "Hauer_2025|linerev": {
+    "median": -0.99538,
+    "max": -0.29065,
+    "n": 8,
+    "p_det_plain": 0.8208955223880597,
+    "p_det_doublet": 0.8656716417910447,
+    "p_exc": 0.9950248756218906
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -0.29065,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.13930348258706468,
+    "p_det_doublet": 0.4527363184079602,
+    "p_exc": 1.0
+   },
+   "Hauer_2025|rev": {
+    "median": -0.633495,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.16417910447761194,
+    "p_det_doublet": 0.4975124378109453,
+    "p_exc": 1.0
+   },
+   "Pelling_2012|id": {
+    "median": -0.14389,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.03980099502487562,
+    "p_det_doublet": 0.16417910447761194,
+    "p_exc": 1.0
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -0.14389,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.03980099502487562,
+    "p_det_doublet": 0.16417910447761194,
+    "p_exc": 1.0
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -0.6007750000000001,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.16417910447761194,
+    "p_det_doublet": 0.4975124378109453,
+    "p_exc": 1.0
+   },
+   "cjager13_2026|id": {
+    "median": -0.29065,
+    "max": -0.14389,
+    "n": 8,
+    "p_det_plain": 0.13930348258706468,
+    "p_det_doublet": 0.4527363184079602,
+    "p_exc": 1.0
+   }
+  }
+ },
+ {
+  "job": "mono-diff-de",
+  "args": {
+   "cls": "mono",
+   "lang": "de",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 150000,
+   "pre": "diff",
+   "seed": 2,
+   "out": "out/mono-diff-de.s2.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 1.0,
+  "acc_med": 1.0,
+  "planted_med": -0.786925,
+  "null_d_med": -1.60432,
+  "null_p_med": -1.796985,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.45831,
+    "max": -1.45831,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.014925373134328358,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.60699,
+    "max": -1.605,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.5323383084577115,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.603575,
+    "max": -1.59553,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.4975124378109453,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.7020300000000002,
+    "max": -1.66029,
+    "n": 8,
+    "p_det_plain": 0.13432835820895522,
+    "p_det_doublet": 0.9651741293532339,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.655525,
+    "max": -1.65142,
+    "n": 8,
+    "p_det_plain": 0.029850746268656716,
+    "p_det_doublet": 0.8557213930348259,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.59392,
+    "max": -1.58786,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.4228855721393035,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.580385,
+    "max": -1.53787,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.3333333333333333,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.580385,
+    "max": -1.53787,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.3333333333333333,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.52988,
+    "max": -1.52058,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.11940298507462686,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.520045,
+    "max": -1.52004,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.08955223880597014,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "mono-diff-en",
+  "args": {
+   "cls": "mono",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 150000,
+   "pre": "diff",
+   "seed": 2,
+   "out": "out/mono-diff-en.s2.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.99,
+  "acc_med": 1.0,
+  "planted_med": -0.788,
+  "null_d_med": -1.5147849999999998,
+  "null_p_med": -1.712945,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.331,
+    "max": -1.331,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.004975124378109453,
+    "p_exc": 0.014925373134328358
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.587355,
+    "max": -1.47541,
+    "n": 8,
+    "p_det_plain": 0.10945273631840796,
+    "p_det_doublet": 0.8855721393034826,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.4199,
+    "max": -1.4199,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.06467661691542288,
+    "p_exc": 0.009950248756218905
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.575695,
+    "max": -1.525,
+    "n": 8,
+    "p_det_plain": 0.0845771144278607,
+    "p_det_doublet": 0.8656716417910447,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.57266,
+    "max": -1.52784,
+    "n": 8,
+    "p_det_plain": 0.07960199004975124,
+    "p_det_doublet": 0.8606965174129353,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.4825249999999999,
+    "max": -1.46877,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.2835820895522388,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.476575,
+    "max": -1.42561,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.24378109452736318,
+    "p_exc": 0.009950248756218905
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.476575,
+    "max": -1.42561,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.24378109452736318,
+    "p_exc": 0.009950248756218905
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.476725,
+    "max": -1.45144,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.24378109452736318,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.503835,
+    "max": -1.47126,
+    "n": 8,
+    "p_det_plain": 0.014925373134328358,
+    "p_det_doublet": 0.43283582089552236,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "mono-diff-la",
+  "args": {
+   "cls": "mono",
+   "lang": "la",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 150000,
+   "pre": "diff",
+   "seed": 4,
+   "out": "out/mono-diff-la.s4.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 1.0,
+  "acc_med": 1.0,
+  "planted_med": -0.87337,
+  "null_d_med": -1.5777800000000002,
+  "null_p_med": -1.7867250000000001,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.458225,
+    "max": -1.44256,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.03482587064676617,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.65778,
+    "max": -1.61433,
+    "n": 8,
+    "p_det_plain": 0.07960199004975124,
+    "p_det_doublet": 0.9552238805970149,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.573735,
+    "max": -1.51261,
+    "n": 8,
+    "p_det_plain": 0.014925373134328358,
+    "p_det_doublet": 0.47761194029850745,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.58682,
+    "max": -1.58346,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.6218905472636815,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.61909,
+    "max": -1.56232,
+    "n": 8,
+    "p_det_plain": 0.03980099502487562,
+    "p_det_doublet": 0.835820895522388,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.5493000000000001,
+    "max": -1.5288,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.31343283582089554,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.553435,
+    "max": -1.53963,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.3482587064676617,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.553435,
+    "max": -1.53963,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.3482587064676617,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.58292,
+    "max": -1.55191,
+    "n": 8,
+    "p_det_plain": 0.014925373134328358,
+    "p_det_doublet": 0.572139303482587,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.541165,
+    "max": -1.51742,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.24378109452736318,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "mono-diffa-de",
+  "args": {
+   "cls": "mono",
+   "lang": "de",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 150000,
+   "pre": "diffa",
+   "seed": 1,
+   "out": "out/mono-diffa-de.s1.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 1.0,
+  "acc_med": 1.0,
+  "planted_med": -0.786925,
+  "null_d_med": -1.634915,
+  "null_p_med": -1.793935,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.6219350000000001,
+    "max": -1.58532,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.43781094527363185,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.608215,
+    "max": -1.5886,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.35323383084577115,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.6212849999999999,
+    "max": -1.60568,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.43781094527363185,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.58414,
+    "max": -1.57284,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.21393034825870647,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.65014,
+    "max": -1.63027,
+    "n": 8,
+    "p_det_plain": 0.04975124378109453,
+    "p_det_doublet": 0.6019900497512438,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.54205,
+    "max": -1.50977,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.08955223880597014,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.554955,
+    "max": -1.54891,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.11940298507462686,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.554955,
+    "max": -1.54891,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.11940298507462686,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.660205,
+    "max": -1.63069,
+    "n": 8,
+    "p_det_plain": 0.07960199004975124,
+    "p_det_doublet": 0.6567164179104478,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.567505,
+    "max": -1.54509,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.14925373134328357,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "mono-diffa-en",
+  "args": {
+   "cls": "mono",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 150000,
+   "pre": "diffa",
+   "seed": 2,
+   "out": "out/mono-diffa-en.s2.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.995,
+  "acc_med": 1.0,
+  "planted_med": -0.788,
+  "null_d_med": -1.542525,
+  "null_p_med": -1.7214800000000001,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.534065,
+    "max": -1.49559,
+    "n": 8,
+    "p_det_plain": 0.03482587064676617,
+    "p_det_doublet": 0.44776119402985076,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.51818,
+    "max": -1.46755,
+    "n": 8,
+    "p_det_plain": 0.024875621890547265,
+    "p_det_doublet": 0.35323383084577115,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.5533649999999999,
+    "max": -1.50603,
+    "n": 8,
+    "p_det_plain": 0.06467661691542288,
+    "p_det_doublet": 0.5621890547263682,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.52132,
+    "max": -1.43461,
+    "n": 8,
+    "p_det_plain": 0.029850746268656716,
+    "p_det_doublet": 0.3681592039800995,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.5891,
+    "max": -1.54769,
+    "n": 8,
+    "p_det_plain": 0.10945273631840796,
+    "p_det_doublet": 0.7661691542288557,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.4529100000000001,
+    "max": -1.40946,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.06965174129353234,
+    "p_exc": 0.009950248756218905
+   },
+   "Pelling_2012|id": {
+    "median": -1.48207,
+    "max": -1.45628,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.14925373134328357,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.48207,
+    "max": -1.45628,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.14925373134328357,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.5526550000000001,
+    "max": -1.53695,
+    "n": 8,
+    "p_det_plain": 0.06467661691542288,
+    "p_det_doublet": 0.5621890547263682,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.462875,
+    "max": -1.40161,
+    "n": 8,
+    "p_det_plain": 0.009950248756218905,
+    "p_det_doublet": 0.0845771144278607,
+    "p_exc": 0.009950248756218905
+   }
+  }
+ },
+ {
+  "job": "mono-diffa-la",
+  "args": {
+   "cls": "mono",
+   "lang": "la",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 8,
+   "iters": 150000,
+   "pre": "diffa",
+   "seed": 3,
+   "out": "out/mono-diffa-la.s3.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 1.0,
+  "acc_med": 1.0,
+  "planted_med": -0.87337,
+  "null_d_med": -1.6070950000000002,
+  "null_p_med": -1.777075,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.59642,
+    "max": -1.56124,
+    "n": 8,
+    "p_det_plain": 0.03482587064676617,
+    "p_det_doublet": 0.39800995024875624,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.58956,
+    "max": -1.55394,
+    "n": 8,
+    "p_det_plain": 0.029850746268656716,
+    "p_det_doublet": 0.3383084577114428,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.6352099999999998,
+    "max": -1.57351,
+    "n": 8,
+    "p_det_plain": 0.0845771144278607,
+    "p_det_doublet": 0.6915422885572139,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.555535,
+    "max": -1.51768,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.15920398009950248,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.65409,
+    "max": -1.61247,
+    "n": 8,
+    "p_det_plain": 0.10945273631840796,
+    "p_det_doublet": 0.8009950248756219,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.432465,
+    "max": -1.42619,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.004975124378109453,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.5609549999999999,
+    "max": -1.52709,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.1890547263681592,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.5609549999999999,
+    "max": -1.52709,
+    "n": 8,
+    "p_det_plain": 0.01990049751243781,
+    "p_det_doublet": 0.1890547263681592,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.5970650000000002,
+    "max": -1.59193,
+    "n": 8,
+    "p_det_plain": 0.03482587064676617,
+    "p_det_doublet": 0.39800995024875624,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.51538,
+    "max": -1.47121,
+    "n": 8,
+    "p_det_plain": 0.014925373134328358,
+    "p_det_doublet": 0.05970149253731343,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "nih2-en",
+  "args": {
+   "cls": "nih2",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 300000,
+   "pre": "none",
+   "seed": 1,
+   "out": "out/nih2-en.s1.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.99,
+  "acc_med": 1.0,
+  "planted_med": -0.78437,
+  "null_d_med": -1.370215,
+  "null_p_med": -1.47423,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.3777300000000001,
+    "max": -1.3584,
+    "n": 8,
+    "p_det_plain": 0.09950248756218906,
+    "p_det_doublet": 0.582089552238806,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.423225,
+    "max": -1.3783,
+    "n": 8,
+    "p_det_plain": 0.23880597014925373,
+    "p_det_doublet": 0.9054726368159204,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.39317,
+    "max": -1.38203,
+    "n": 8,
+    "p_det_plain": 0.13432835820895522,
+    "p_det_doublet": 0.6865671641791045,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.28345,
+    "max": -1.28345,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.03980099502487562,
+    "p_exc": 0.014925373134328358
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.41946,
+    "max": -1.39069,
+    "n": 8,
+    "p_det_plain": 0.22388059701492538,
+    "p_det_doublet": 0.8905472636815921,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.3156,
+    "max": -1.30828,
+    "n": 8,
+    "p_det_plain": 0.024875621890547265,
+    "p_det_doublet": 0.1044776119402985,
+    "p_exc": 0.014925373134328358
+   },
+   "Pelling_2012|id": {
+    "median": -1.42951,
+    "max": -1.41075,
+    "n": 8,
+    "p_det_plain": 0.2537313432835821,
+    "p_det_doublet": 0.9502487562189055,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.42951,
+    "max": -1.41075,
+    "n": 8,
+    "p_det_plain": 0.2537313432835821,
+    "p_det_doublet": 0.9502487562189055,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.4054000000000002,
+    "max": -1.3365,
+    "n": 8,
+    "p_det_plain": 0.15920398009950248,
+    "p_det_doublet": 0.7661691542288557,
+    "p_exc": 0.009950248756218905
+   },
+   "cjager13_2026|id": {
+    "median": -1.32715,
+    "max": -1.32715,
+    "n": 8,
+    "p_det_plain": 0.04477611940298507,
+    "p_det_doublet": 0.1691542288557214,
+    "p_exc": 0.009950248756218905
+   }
+  }
+ },
+ {
+  "job": "nih3-en",
+  "args": {
+   "cls": "nih3",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 300000,
+   "pre": "none",
+   "seed": 2,
+   "out": "out/nih3-en.s2.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.9,
+  "acc_med": 1.0,
+  "planted_med": -0.8000149999999999,
+  "null_d_med": -1.38723,
+  "null_p_med": -1.459155,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.40106,
+    "max": -1.3248,
+    "n": 8,
+    "p_det_plain": 0.1691542288557214,
+    "p_det_doublet": 0.5920398009950248,
+    "p_exc": 0.0845771144278607
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.45179,
+    "max": -1.37887,
+    "n": 8,
+    "p_det_plain": 0.4577114427860697,
+    "p_det_doublet": 0.8805970149253731,
+    "p_exc": 0.05472636815920398
+   },
+   "Hauer_2025|id": {
+    "median": -1.3988900000000002,
+    "max": -1.39149,
+    "n": 8,
+    "p_det_plain": 0.16417910447761194,
+    "p_det_doublet": 0.5771144278606966,
+    "p_exc": 0.05472636815920398
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.41837,
+    "max": -1.28345,
+    "n": 8,
+    "p_det_plain": 0.24378109452736318,
+    "p_det_doublet": 0.7263681592039801,
+    "p_exc": 0.1044776119402985
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.45116,
+    "max": -1.36375,
+    "n": 8,
+    "p_det_plain": 0.4577114427860697,
+    "p_det_doublet": 0.8805970149253731,
+    "p_exc": 0.05970149253731343
+   },
+   "Hauer_2025|rev": {
+    "median": -1.3390300000000002,
+    "max": -1.30828,
+    "n": 8,
+    "p_det_plain": 0.024875621890547265,
+    "p_det_doublet": 0.16417910447761194,
+    "p_exc": 0.09950248756218906
+   },
+   "Pelling_2012|id": {
+    "median": -1.4382350000000002,
+    "max": -1.41986,
+    "n": 8,
+    "p_det_plain": 0.35323383084577115,
+    "p_det_doublet": 0.8258706467661692,
+    "p_exc": 0.04477611940298507
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.4382350000000002,
+    "max": -1.41986,
+    "n": 8,
+    "p_det_plain": 0.35323383084577115,
+    "p_det_doublet": 0.8258706467661692,
+    "p_exc": 0.04477611940298507
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.42273,
+    "max": -1.38811,
+    "n": 8,
+    "p_det_plain": 0.27860696517412936,
+    "p_det_doublet": 0.746268656716418,
+    "p_exc": 0.05472636815920398
+   },
+   "cjager13_2026|id": {
+    "median": -1.380875,
+    "max": -1.32715,
+    "n": 8,
+    "p_det_plain": 0.11940298507462686,
+    "p_det_doublet": 0.4626865671641791,
+    "p_exc": 0.0845771144278607
+   }
+  }
+ },
+ {
+  "job": "nih4-en",
+  "args": {
+   "cls": "nih4",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 300000,
+   "pre": "none",
+   "seed": 3,
+   "out": "out/nih4-en.s3.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.61,
+  "acc_med": 0.9655172413793104,
+  "planted_med": -0.94756,
+  "null_d_med": -1.39696,
+  "null_p_med": -1.4381,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.43222,
+    "max": -1.39249,
+    "n": 8,
+    "p_det_plain": 0.4626865671641791,
+    "p_det_doublet": 0.7164179104477612,
+    "p_exc": 0.20398009950248755
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.4421599999999999,
+    "max": -1.39908,
+    "n": 8,
+    "p_det_plain": 0.5323383084577115,
+    "p_det_doublet": 0.7611940298507462,
+    "p_exc": 0.18407960199004975
+   },
+   "Hauer_2025|id": {
+    "median": -1.402305,
+    "max": -1.37682,
+    "n": 8,
+    "p_det_plain": 0.2736318407960199,
+    "p_det_doublet": 0.527363184079602,
+    "p_exc": 0.2537313432835821
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.425535,
+    "max": -1.28345,
+    "n": 8,
+    "p_det_plain": 0.4129353233830846,
+    "p_det_doublet": 0.681592039800995,
+    "p_exc": 0.39800995024875624
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.43967,
+    "max": -1.36008,
+    "n": 8,
+    "p_det_plain": 0.5174129353233831,
+    "p_det_doublet": 0.7512437810945274,
+    "p_exc": 0.2935323383084577
+   },
+   "Hauer_2025|rev": {
+    "median": -1.41053,
+    "max": -1.36686,
+    "n": 8,
+    "p_det_plain": 0.31343283582089554,
+    "p_det_doublet": 0.6069651741293532,
+    "p_exc": 0.2885572139303483
+   },
+   "Pelling_2012|id": {
+    "median": -1.4531299999999998,
+    "max": -1.40401,
+    "n": 8,
+    "p_det_plain": 0.6616915422885572,
+    "p_det_doublet": 0.8109452736318408,
+    "p_exc": 0.16417910447761194
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.4531299999999998,
+    "max": -1.40401,
+    "n": 8,
+    "p_det_plain": 0.6616915422885572,
+    "p_det_doublet": 0.8109452736318408,
+    "p_exc": 0.16417910447761194
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.38738,
+    "max": -1.3365,
+    "n": 8,
+    "p_det_plain": 0.19900497512437812,
+    "p_det_doublet": 0.40298507462686567,
+    "p_exc": 0.3333333333333333
+   },
+   "cjager13_2026|id": {
+    "median": -1.45669,
+    "max": -1.32715,
+    "n": 8,
+    "p_det_plain": 0.7014925373134329,
+    "p_det_doublet": 0.8109452736318408,
+    "p_exc": 0.34328358208955223
+   }
+  }
+ },
+ {
+  "job": "nih6-en",
+  "args": {
+   "cls": "nih6",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 300000,
+   "pre": "none",
+   "seed": 4,
+   "out": "out/nih6-en.s4.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.125,
+  "acc_med": 0.08045977011494253,
+  "planted_med": -1.37223,
+  "null_d_med": -1.39458,
+  "null_p_med": -1.419155,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.4007,
+    "max": -1.3225,
+    "n": 8,
+    "p_det_plain": 0.4079601990049751,
+    "p_det_doublet": 0.5472636815920398,
+    "p_exc": 0.7213930348258707
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.4094449999999998,
+    "max": -1.34467,
+    "n": 8,
+    "p_det_plain": 0.4577114427860697,
+    "p_det_doublet": 0.582089552238806,
+    "p_exc": 0.6666666666666666
+   },
+   "Hauer_2025|id": {
+    "median": -1.38283,
+    "max": -1.33816,
+    "n": 8,
+    "p_det_plain": 0.2885572139303483,
+    "p_det_doublet": 0.4129353233830846,
+    "p_exc": 0.681592039800995
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.40697,
+    "max": -1.36258,
+    "n": 8,
+    "p_det_plain": 0.44776119402985076,
+    "p_det_doublet": 0.5771144278606966,
+    "p_exc": 0.5472636815920398
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.454335,
+    "max": -1.32248,
+    "n": 8,
+    "p_det_plain": 0.7711442786069652,
+    "p_det_doublet": 0.8557213930348259,
+    "p_exc": 0.7213930348258707
+   },
+   "Hauer_2025|rev": {
+    "median": -1.40374,
+    "max": -1.29043,
+    "n": 8,
+    "p_det_plain": 0.42786069651741293,
+    "p_det_doublet": 0.5621890547263682,
+    "p_exc": 0.7910447761194029
+   },
+   "Pelling_2012|id": {
+    "median": -1.408875,
+    "max": -1.33569,
+    "n": 8,
+    "p_det_plain": 0.4527363184079602,
+    "p_det_doublet": 0.582089552238806,
+    "p_exc": 0.681592039800995
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.408875,
+    "max": -1.33569,
+    "n": 8,
+    "p_det_plain": 0.4527363184079602,
+    "p_det_doublet": 0.582089552238806,
+    "p_exc": 0.681592039800995
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.42993,
+    "max": -1.34855,
+    "n": 8,
+    "p_det_plain": 0.5771144278606966,
+    "p_det_doublet": 0.7213930348258707,
+    "p_exc": 0.6368159203980099
+   },
+   "cjager13_2026|id": {
+    "median": -1.4362650000000001,
+    "max": -1.33173,
+    "n": 8,
+    "p_det_plain": 0.6318407960199005,
+    "p_det_doublet": 0.7810945273631841,
+    "p_exc": 0.7114427860696517
+   }
+  }
+ },
+ {
+  "job": "rot10-en",
+  "args": {
+   "cls": "rot10",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 400000,
+   "pre": "none",
+   "seed": 4,
+   "out": "out/rot10-en.s4.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.16,
+  "acc_med": 0.09195402298850575,
+  "planted_med": -1.3113899999999998,
+  "null_d_med": -1.349965,
+  "null_p_med": -1.363225,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.36979,
+    "max": -1.28499,
+    "n": 8,
+    "p_det_plain": 0.5771144278606966,
+    "p_det_doublet": 0.6766169154228856,
+    "p_exc": 0.6368159203980099
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.37366,
+    "max": -1.33568,
+    "n": 8,
+    "p_det_plain": 0.6069651741293532,
+    "p_det_doublet": 0.7014925373134329,
+    "p_exc": 0.3880597014925373
+   },
+   "Hauer_2025|id": {
+    "median": -1.34944,
+    "max": -1.32399,
+    "n": 8,
+    "p_det_plain": 0.39303482587064675,
+    "p_det_doublet": 0.48756218905472637,
+    "p_exc": 0.43283582089552236
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.3584399999999999,
+    "max": -1.24747,
+    "n": 8,
+    "p_det_plain": 0.46766169154228854,
+    "p_det_doublet": 0.5472636815920398,
+    "p_exc": 0.7960199004975125
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.376305,
+    "max": -1.34071,
+    "n": 8,
+    "p_det_plain": 0.6218905472636815,
+    "p_det_doublet": 0.7164179104477612,
+    "p_exc": 0.3681592039800995
+   },
+   "Hauer_2025|rev": {
+    "median": -1.4114900000000001,
+    "max": -1.25989,
+    "n": 8,
+    "p_det_plain": 0.8258706467661692,
+    "p_det_doublet": 0.8955223880597015,
+    "p_exc": 0.7064676616915423
+   },
+   "Pelling_2012|id": {
+    "median": -1.4126500000000002,
+    "max": -1.36243,
+    "n": 8,
+    "p_det_plain": 0.835820895522388,
+    "p_det_doublet": 0.8955223880597015,
+    "p_exc": 0.26865671641791045
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.4126500000000002,
+    "max": -1.36243,
+    "n": 8,
+    "p_det_plain": 0.835820895522388,
+    "p_det_doublet": 0.8955223880597015,
+    "p_exc": 0.26865671641791045
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.34444,
+    "max": -1.28248,
+    "n": 8,
+    "p_det_plain": 0.35323383084577115,
+    "p_det_doublet": 0.43781094527363185,
+    "p_exc": 0.6517412935323383
+   },
+   "cjager13_2026|id": {
+    "median": -1.3929399999999998,
+    "max": -1.31307,
+    "n": 8,
+    "p_det_plain": 0.7114427860696517,
+    "p_det_doublet": 0.8059701492537313,
+    "p_exc": 0.4925373134328358
+   }
+  }
+ },
+ {
+  "job": "rot3-de",
+  "args": {
+   "cls": "rot3",
+   "lang": "de",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 300000,
+   "pre": "none",
+   "seed": 3,
+   "out": "out/rot3-de.s3.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 1.0,
+  "acc_med": 1.0,
+  "planted_med": -0.77414,
+  "null_d_med": -1.5228199999999998,
+  "null_p_med": -1.5820699999999999,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.51538,
+    "max": -1.50301,
+    "n": 8,
+    "p_det_plain": 0.11940298507462686,
+    "p_det_doublet": 0.43283582089552236,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.602225,
+    "max": -1.53049,
+    "n": 8,
+    "p_det_plain": 0.6666666666666666,
+    "p_det_doublet": 0.9701492537313433,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.53009,
+    "max": -1.52494,
+    "n": 8,
+    "p_det_plain": 0.18407960199004975,
+    "p_det_doublet": 0.5621890547263682,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.5165199999999999,
+    "max": -1.48678,
+    "n": 8,
+    "p_det_plain": 0.12437810945273632,
+    "p_det_doublet": 0.44776119402985076,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.593375,
+    "max": -1.55329,
+    "n": 8,
+    "p_det_plain": 0.5920398009950248,
+    "p_det_doublet": 0.9353233830845771,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.52117,
+    "max": -1.52117,
+    "n": 8,
+    "p_det_plain": 0.14925373134328357,
+    "p_det_doublet": 0.472636815920398,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.603045,
+    "max": -1.58522,
+    "n": 8,
+    "p_det_plain": 0.6666666666666666,
+    "p_det_doublet": 0.9701492537313433,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.603045,
+    "max": -1.58522,
+    "n": 8,
+    "p_det_plain": 0.6666666666666666,
+    "p_det_doublet": 0.9701492537313433,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.578515,
+    "max": -1.56682,
+    "n": 8,
+    "p_det_plain": 0.46766169154228854,
+    "p_det_doublet": 0.8606965174129353,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.4989,
+    "max": -1.4989,
+    "n": 8,
+    "p_det_plain": 0.07960199004975124,
+    "p_det_doublet": 0.263681592039801,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "rot3-fr",
+  "args": {
+   "cls": "rot3",
+   "lang": "fr",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 300000,
+   "pre": "none",
+   "seed": 2,
+   "out": "out/rot3-fr.s2.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 1.0,
+  "acc_med": 1.0,
+  "planted_med": -0.86731,
+  "null_d_med": -1.48478,
+  "null_p_med": -1.5962399999999999,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.4603,
+    "max": -1.40871,
+    "n": 8,
+    "p_det_plain": 0.014925373134328358,
+    "p_det_doublet": 0.2935323383084577,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.50443,
+    "max": -1.50443,
+    "n": 8,
+    "p_det_plain": 0.07960199004975124,
+    "p_det_doublet": 0.7164179104477612,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|id": {
+    "median": -1.45891,
+    "max": -1.45891,
+    "n": 8,
+    "p_det_plain": 0.014925373134328358,
+    "p_det_doublet": 0.2885572139303483,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.47914,
+    "max": -1.47848,
+    "n": 8,
+    "p_det_plain": 0.024875621890547265,
+    "p_det_doublet": 0.4626865671641791,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.49569,
+    "max": -1.48664,
+    "n": 8,
+    "p_det_plain": 0.05970149253731343,
+    "p_det_doublet": 0.6069651741293532,
+    "p_exc": 0.004975124378109453
+   },
+   "Hauer_2025|rev": {
+    "median": -1.55016,
+    "max": -1.54282,
+    "n": 8,
+    "p_det_plain": 0.21890547263681592,
+    "p_det_doublet": 0.9651741293532339,
+    "p_exc": 0.004975124378109453
+   },
+   "Pelling_2012|id": {
+    "median": -1.5084,
+    "max": -1.5084,
+    "n": 8,
+    "p_det_plain": 0.0945273631840796,
+    "p_det_doublet": 0.746268656716418,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.5084,
+    "max": -1.5084,
+    "n": 8,
+    "p_det_plain": 0.0945273631840796,
+    "p_det_doublet": 0.746268656716418,
+    "p_exc": 0.004975124378109453
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.52994,
+    "max": -1.48748,
+    "n": 8,
+    "p_det_plain": 0.12437810945273632,
+    "p_det_doublet": 0.8855721393034826,
+    "p_exc": 0.004975124378109453
+   },
+   "cjager13_2026|id": {
+    "median": -1.40591,
+    "max": -1.40591,
+    "n": 8,
+    "p_det_plain": 0.004975124378109453,
+    "p_det_doublet": 0.07960199004975124,
+    "p_exc": 0.004975124378109453
+   }
+  }
+ },
+ {
+  "job": "rot8-en",
+  "args": {
+   "cls": "rot8",
+   "lang": "en",
+   "noise": 0.0,
+   "nnull": 50,
+   "nplant": 50,
+   "seeds": 2,
+   "restarts": 10,
+   "iters": 400000,
+   "pre": "none",
+   "seed": 1,
+   "out": "out/rot8-en.s1.json",
+   "conc": "/home/runner/work/short-cipher-ledger/short-cipher-ledger/src/../data/dorabella/concordance.json"
+  },
+  "n_null": 200,
+  "n_planted": 200,
+  "power99": 0.43,
+  "acc_med": 0.1896551724137931,
+  "planted_med": -1.270265,
+  "null_d_med": -1.381515,
+  "null_p_med": -1.39814,
+  "real": {
+   "Hartmeier_2017|id": {
+    "median": -1.3641999999999999,
+    "max": -1.28027,
+    "n": 8,
+    "p_det_plain": 0.26865671641791045,
+    "p_det_doublet": 0.38308457711442784,
+    "p_exc": 0.47761194029850745
+   },
+   "Hauer_2025|boustro": {
+    "median": -1.33317,
+    "max": -1.2939,
+    "n": 8,
+    "p_det_plain": 0.11442786069651742,
+    "p_det_doublet": 0.21890547263681592,
+    "p_exc": 0.4427860696517413
+   },
+   "Hauer_2025|id": {
+    "median": -1.3517549999999998,
+    "max": -1.28416,
+    "n": 8,
+    "p_det_plain": 0.19402985074626866,
+    "p_det_doublet": 0.30845771144278605,
+    "p_exc": 0.472636815920398
+   },
+   "Hauer_2025|linerev": {
+    "median": -1.413615,
+    "max": -1.32097,
+    "n": 8,
+    "p_det_plain": 0.6417910447761194,
+    "p_det_doublet": 0.7860696517412935,
+    "p_exc": 0.3582089552238806
+   },
+   "Hauer_2025|lines_bottom_up": {
+    "median": -1.406685,
+    "max": -1.34435,
+    "n": 8,
+    "p_det_plain": 0.5771144278606966,
+    "p_det_doublet": 0.736318407960199,
+    "p_exc": 0.2736318407960199
+   },
+   "Hauer_2025|rev": {
+    "median": -1.380115,
+    "max": -1.34395,
+    "n": 8,
+    "p_det_plain": 0.3880597014925373,
+    "p_det_doublet": 0.4975124378109453,
+    "p_exc": 0.27860696517412936
+   },
+   "Pelling_2012|id": {
+    "median": -1.39815,
+    "max": -1.35328,
+    "n": 8,
+    "p_det_plain": 0.5024875621890548,
+    "p_det_doublet": 0.6616915422885572,
+    "p_exc": 0.24378109452736318
+   },
+   "bugfishtm_2026_corrected|id": {
+    "median": -1.39815,
+    "max": -1.35328,
+    "n": 8,
+    "p_det_plain": 0.5024875621890548,
+    "p_det_doublet": 0.6616915422885572,
+    "p_exc": 0.24378109452736318
+   },
+   "bugfishtm_2026_primary|id": {
+    "median": -1.324005,
+    "max": -1.27642,
+    "n": 8,
+    "p_det_plain": 0.1044776119402985,
+    "p_det_doublet": 0.18407960199004975,
+    "p_exc": 0.4925373134328358
+   },
+   "cjager13_2026|id": {
+    "median": -1.359305,
+    "max": -1.28941,
+    "n": 8,
+    "p_det_plain": 0.23880597014925373,
+    "p_det_doublet": 0.3582089552238806,
+    "p_exc": 0.4577114427860697
+   }
+  }
+ }
+]

@@ -55,23 +55,26 @@ def notebook_key():
 
 
 def cond_shuffle(seq, target, rng, sweeps=4000, kind='half'):
-    """random permutation of seq with halfturn_any == target, via swap MCMC from a random start"""
-    s = list(seq); rng.shuffle(s)
+    """random permutation of seq with the chosen neighbour statistic == target, via swap MCMC
+    (incremental: a swap changes at most 4 neighbour pairs)"""
+    s = list(seq); rng.shuffle(s); n = len(s)
     m, r = (8, 4) if kind == 'half' else (4, 0)
-    def ht(z): return sum((o(x) - o(y)) % m == r for x, y in zip(z, z[1:]))
-    cur = ht(s)
+    f = lambda x, y: ((x // 3 - y // 3) % m == r)
+    cur = sum(f(x, y) for x, y in zip(s, s[1:]))
+    def local(i, j):
+        idx = {k for k in (i - 1, i, j - 1, j) if 0 <= k < n - 1}
+        return sum(f(s[k], s[k + 1]) for k in idx)
+    def step(accept):
+        nonlocal cur
+        i, j = rng.randrange(n), rng.randrange(n)
+        if i == j or s[i] == s[j]: return
+        before = local(i, j); s[i], s[j] = s[j], s[i]; new = cur - before + local(i, j)
+        if accept(new): cur = new
+        else: s[i], s[j] = s[j], s[i]
     for _ in range(sweeps):
-        i, j = rng.randrange(len(s)), rng.randrange(len(s))
-        s[i], s[j] = s[j], s[i]
-        new = ht(s)
-        if abs(new - target) <= abs(cur - target): cur = new
-        else: s[i], s[j] = s[j], s[i]
-    for _ in range(sweeps):  # equilibrate on the constraint surface
-        i, j = rng.randrange(len(s)), rng.randrange(len(s))
-        s[i], s[j] = s[j], s[i]
-        new = ht(s)
-        if new == target: cur = new
-        else: s[i], s[j] = s[j], s[i]
+        step(lambda new: abs(new - target) <= abs(cur - target))
+    for _ in range(sweeps):
+        step(lambda new: new == target)
     return s if cur == target else None
 
 

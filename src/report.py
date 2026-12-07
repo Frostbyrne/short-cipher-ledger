@@ -16,7 +16,9 @@ def describe(a):
     if a.get('pre', 'none') == 'diff': d += ', letter carried by the turn between glyphs (+ arc count)'
     if a.get('pre', 'none') == 'diffa': d += ', letter carried by the turn and the arc change between glyphs'
     d += f" — {LANG[a['lang']]}"
-    if a.get('noise', 0): d += f", {int(a['noise'] * 100)}% of letters misspelt"
+    if a.get('noise', 0): d += f", {round(a['noise'] * 100)}% of letters misspelt"
+    if a.get('channel', 0): d += ' (noise-aware solver)'
+    if a.get('restarts', 0) >= 20: d += ' (3x search effort)'
     return d
 
 
@@ -38,7 +40,7 @@ def grid_table():
     out = ['| hypothesis (cipher class — plaintext language) | power | p (exclusion), reference reading | worst p over 10 readings/transcriptions | real vs doublet shuffles (p) | verdict |',
            '|---|---|---|---|---|---|']
     def key(r):
-        a = r['args']; return (a['cls'][:3], int(a['cls'][3:]) if a['cls'][3:].isdigit() else 0, a.get('pre', 'none'), a['lang'] != 'en', a['lang'], a.get('noise', 0))
+        a = r['args']; return (a['cls'][:3], int(a['cls'][3:]) if a['cls'][3:].isdigit() else 0, a.get('pre', 'none'), a['lang'] != 'en', a['lang'], a.get('noise', 0), a.get('channel', 0), a.get('restarts', 0))
     for r in sorted(seen.values(), key=key):
         h = r['real']['Hauer_2025|id']; worst = max(v['p_exc'] for v in r['real'].values())
         out.append(f"| {describe(r['args'])} | {r['power99']:.2f} | {h['p_exc']:.3f} | {worst:.3f} | {h['p_det_doublet']:.2f} | {verdict(r['power99'], h['p_exc'], worst)} |")
